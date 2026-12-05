@@ -1,0 +1,23 @@
+# Donnees
+pandas
+numpy
+
+# HTTP et API
+requests
+
+# Environnement
+python-dotenv
+
+# Visualisation
+nbformat
+folium
+branca
+
+# Webscraping
+selenium
+beautifulsoup4
+
+# Datalake, datawarehouse
+boto3
+sqlalchemy
+psycopg2-binary

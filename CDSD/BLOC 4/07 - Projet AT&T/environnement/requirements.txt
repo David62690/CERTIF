@@ -1,0 +1,15 @@
+# Donnees
+pandas
+numpy
+
+# Visualisation
+matplotlib
+#seaborn
+
+# Apprentissage
+scikit-learn
+tensorflow
+#tf_keras
+torch
+transformers
+#keras_preprocessing

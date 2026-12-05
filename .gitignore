@@ -1,0 +1,11 @@
+**/config/
+*.env
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+**/mlruns/
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.h5

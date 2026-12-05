@@ -1,0 +1,7 @@
+# Donnees
+pandas
+numpy
+
+# Visualisation
+matplotlib
+seaborn

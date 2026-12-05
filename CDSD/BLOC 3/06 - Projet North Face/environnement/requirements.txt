@@ -1,0 +1,12 @@
+# Donnees
+pandas
+numpy
+
+# Visualisation
+matplotlib
+seaborn
+wordcloud
+
+# Apprentissage
+scikit-learn
+spacy

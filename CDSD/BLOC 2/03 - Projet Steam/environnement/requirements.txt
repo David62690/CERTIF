@@ -1,0 +1,6 @@
+# Donnees
+pandas
+
+# Big Data
+pyspark<4
+

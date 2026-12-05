@@ -1,0 +1,26 @@
+# Donnees
+pandas
+numpy
+
+# Visualisation
+matplotlib
+plotly
+# seaborn
+
+# Excel
+openpyxl
+
+# Appli Web
+streamlit
+gradio
+spaces
+
+# Apprentissage
+scikit-learn
+joblib
+
+# Cycle de vie
+mlflow
+
+# Requêtes
+requests

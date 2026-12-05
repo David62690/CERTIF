@@ -1,0 +1,10 @@
+# Donnees
+pandas
+numpy
+
+# Visualisation
+matplotlib
+seaborn
+
+# Apprentissage
+scikit-learn
