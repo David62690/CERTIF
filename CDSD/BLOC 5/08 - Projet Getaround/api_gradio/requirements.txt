@@ -1,7 +1,7 @@
 gradio
 scikit-learn==1.7.2
-pandas>=2.0,<3.0
-numpy
+pandas==2.3.3
+numpy==2.2.6
 joblib
 fastapi
 uvicorn

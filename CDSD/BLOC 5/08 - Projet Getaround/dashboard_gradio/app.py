@@ -55,14 +55,14 @@ SUMMARY = f"""
 @spaces.GPU
 def update(scope, threshold):
     b = blocked_for(threshold, scope)
-    kpis = (f"| Locations bloquées | CA potentiellement affecté | Cas problématiques résolus | Bloquées sans problème |\n"
+    kpis = (f"| Locations bloquées | Locations affectées | Cas problématiques résolus | Bloquées sans problème |\n"
             f"|---|---|---|---|\n"
             f"| **{len(b)}** ({len(b) / N_TOTAL:.1%} des locations) | **{(b.state == 'ended').sum() / N_ENDED:.1%}** | "
             f"**{int(b.problem.sum())} / {N_PROBLEMS}** ({b.problem.sum() / N_PROBLEMS:.0%}) | **{int((~b.problem).sum())}** |")
-    f1 = px.line(SIM, x="seuil", y="ca", color="périmètre", color_discrete_map=CMAP, title="Part du CA affectée (%)")
+    f1 = px.line(SIM, x="seuil", y="ca", color="périmètre", color_discrete_map=CMAP, title="Part des locations affectée (%)")
     f2 = px.line(SIM, x="seuil", y="résolus", color="périmètre", color_discrete_map=CMAP, title="Cas problématiques résolus (%)")
     f3 = px.line(SIM, x="ca", y="résolus", color="périmètre", color_discrete_map=CMAP,
-                 title="Compromis : cas résolus vs CA affecté", labels={"ca": "CA affecté (%)", "résolus": "Cas résolus (%)"})
+                 title="Compromis : cas résolus vs Locations affectées", labels={"ca": "Locations affectées (%)", "résolus": "Cas résolus (%)"})
     f1.add_vline(x=threshold, line_dash="dot"); f2.add_vline(x=threshold, line_dash="dot")
     return kpis, f1, f2, f3
 

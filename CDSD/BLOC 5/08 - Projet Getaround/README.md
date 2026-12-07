@@ -20,11 +20,11 @@
 4. [Déroulement du script](#déroulement-du-script)
 5. [Stockage](#stockage)
 6. [Résultats obtenus](#résultats-obtenus)
-6. [Structure du dépôt](#structure-du-dépôt)
-7. [Installation et exécution](#installation-et-exécution)
-8. [Conformité au RGPD](#conformité-au-rgpd)
-9. [Stack technique](#stack-technique)
-10. [Certification / Présentation](#certification---présentation-du-projet)
+7. [API et dashboard](#api-et-dashboard)
+8. [Structure du dépôt](#structure-du-dépôt)
+9. [Installation et exécution](#installation-et-exécution)
+10. [Stack technique](#stack-technique)
+11. [Certification / Présentation](#certification---présentation-du-projet)
 
 ---
 
@@ -78,8 +78,8 @@ flowchart TD
 
 | Source | Usage | Accès | Limite | Volume | Nb variables |
 |---|---|---|---|---|---|
-| Jedha | Analyse des délais | [get_around_delay_analysis.xlsx](https://full-stack-assets.s3.eu-west-3.amazonaws.com/Deployment/get_around_delay_analysis.xlsx) | | 21 311 | 7 |
-| Jedha | Liste tarifs | [get_around_prix_project.csv](https://full-stack-assets.s3.eu-west-3.amazonaws.com/Deployment/get_around_prix_project.csv) | | 4 843 | 15 |
+| Jedha | Analyse des délais | [get_around_delay_analysis.xlsx](https://full-stack-assets.s3.eu-west-3.amazonaws.com/Deployment/get_around_delay_analysis.xlsx) | | 21 310 | 7 |
+| Jedha | Liste tarifs | [get_around_pricing_project.csv](https://full-stack-assets.s3.eu-west-3.amazonaws.com/Deployment/get_around_pricing_project.csv) | | 4 843 | 14 |
 
 
 ## Déroulement du script
@@ -108,36 +108,154 @@ Tout le pipeline est exécuté depuis le notebook `BLOC 5 - Getaround.ipynb`, da
 
 ## Stockage
 
-**`get_around_delay_analysis.xlsx`** Fichier des délais
-**`source/get_around_pricing_project.csv`** Fichier des prix 
+**`sources/get_around_delay_analysis.xlsx`** Fichier des délais  
+**`sources/get_around_pricing_project.csv`** Fichier des prix  
 
-**`EXPLIQUER LES REPERTOIRES`** Fichier des délais
+**`api/`** répertoire pour l'Api au format Streamlit/Docker  
+**`api_gradio/`** répertoire pour l'Api au format Gradio
 
+**`dashboard/`** répertoire pour le dashboard au format Streamlit/Docker  
+**`dashboard_gradio/`** répertoire pour le dashboard au format Gradio
 
+**`mlruns/`** répertoire expériences, run, paramètres des modèles
 
 ## Résultats obtenus
 
+
+| | Résultat |
+|---|---|
+| **Délais entre locations** | Recommandation : **tous les véhicules, seuil ≈ 120 min** (≈ 83 % des cas problématiques résolus pour ≈ 3 % de locations affectées), à déployer progressivement en commençant à 60 min ; variante différenciée mobile 120 / Connect 60 à tester |
+| **Pricing** | Modèle suivi dans MLflow, R² ≈ 0,75, erreur moyenne ≈ 11 €/jour |
+| **Industrialisation** | MLflow (traçabilité), API FastAPI documentée, environnement figé (Dockerfile), déploiement Hugging Face |
+
+
+## API et dashboard
+
+- Version Docker/Streamlit sous HuggingFace  
+    - Dashboard : https://davidformation-dashboard-getaround.hf.space
+    - API : https://davidformation-api-getaround.hf.space
+        - GET :
+            - docs       : https://davidformation-api-getaround.hf.space/docs
+            - état       : https://davidformation-api-getaround.hf.space/health
+            - interface  : https://davidformation-api-getaround.hf.space/swagger
+        - POST :
+            - prediction : https://davidformation-api-getaround.hf.space/predict  
+                exemple utilisation :  
+
+                *`sous powershell :`*  
+
+                ```powershell
+                $body = '{"input": [["Citroën", 140411, 100, "diesel", "black", "convertible", true, true, false, false, true, true, true]]}'
+                Invoke-RestMethod -Uri "https://davidformation-api-getaround.hf.space/predict" -Method POST -ContentType "application/json; charset=utf-8" -Body ([System.Text.Encoding]::UTF8.GetBytes($body)) 
+                ```
+                ```powershell
+                $json = '{"input": [["Citroën", 140411, 100, "diesel", "black", "convertible", true, true, false, false, true, true, true]]}'
+                [System.IO.File]::WriteAllText("$PWD\body.json", $json, (New-Object System.Text.UTF8Encoding $false))
+                curl.exe -i -H "Content-Type: application/json" -X POST --data-binary "@body.json" https://davidformation-api-getaround.hf.space/predict
+                ```
+                ```powershell
+                curl.exe -i -H "Content-Type: application/json" -X POST -d '{\"input\": [[\"Citroën\", 140411, 100, \"diesel\", \"black\", \"convertible\", true, true, false, false, true, true, true]]}' https://davidformation-api-getaround.hf.space/predict
+                ```
+
+                *`en python :`*  
+                ```python
+                import requests
+                r = requests.post("https://davidformation-api-getaround.hf.space/predict", json={"input": [["Citroën", 140411, 100, "diesel", "black",
+                  "convertible", True, True, False, False, True, True, True]]})
+                print(r.json())
+                ```
+
+- Version Gradio sous HuggingFace  
+    - Dashboard : https://davidformation-dashboard-gradio-getaround.hf.space
+    - API : https://davidformation-api-gradio-getaround.hf.space
+        - GET :
+            - docs       : https://davidformation-api-gradio-getaround.hf.space/docs
+            - état       : https://davidformation-api-gradio-getaround.hf.space/health
+            - interface  : https://davidformation-api-gradio-getaround.hf.space/swagger
+        - POST :
+            - prediction : https://davidformation-api-gradio-getaround.hf.space/predict  
+                exemple utilisation :  
+
+                *`sous powershell :`*
+
+                ```powershell
+                $body = '{"input": [["Citroën", 140411, 100, "diesel", "black", "convertible", true, true, false, false, true, true, true]]}'
+                Invoke-RestMethod -Uri "https://davidformation-api-gradio-getaround.hf.space/predict" -Method POST -ContentType "application/json; charset=utf-8" -Body ([System.Text.Encoding]::UTF8.GetBytes($body)) 
+                ```
+                ```powershell
+                $json = '{"input": [["Citroën", 140411, 100, "diesel", "black", "convertible", true, true, false, false, true, true, true]]}'
+                [System.IO.File]::WriteAllText("$PWD\body.json", $json, (New-Object System.Text.UTF8Encoding $false))
+                curl.exe -i -H "Content-Type: application/json" -X POST --data-binary "@body.json" https://davidformation-api-gradio-getaround.hf.space/predict
+                ```
+                ```powershell
+                curl.exe -i -H "Content-Type: application/json" -X POST -d '{\"input\": [[\"Citroën\", 140411, 100, \"diesel\", \"black\", \"convertible\", true, true, false, false, true, true, true]]}' https://davidformation-api-gradio-getaround.hf.space/predict
+                ```
+
+                *`en python :`*
+
+                ```python
+                import requests
+
+                r = requests.post(
+                "[https://davidformation-api-gradio-getaround.hf.space/predict](https://davidformation-api-gradio-getaround.hf.space/predict)",
+                json={"input": [["Citroën", 140411, 100, "diesel", "black", "convertible", True, True, False, False, True, True, True]]},
+                )
+                print(r.json())
+                ```
 
 ## Structure du dépôt
 
 
 ```
-CERTIF/XXXX/BLOC XX/XX - Projet xxxxxx/
-├── .gitignore                                  liste d'exclusion pour git
-├── BLOC X - xxxxxx.ipynb                       code Python (pipeline complet)
-├── README.md                                   ce document
+CERTIF/CDSD/BLOC 5/08 - Projet Getaround/
+├── .gitignore                                          liste d'exclusion pour git
+├── BLOC 5 - Getaround.ipynb                            code Python (pipeline complet)
+├── mlflow.db                                           base SQLite pour MLFlow                                   
+├── README.md                                           ce document
+├── api/
+│   ├── .dockerignore                                   liste des exclusions pour image docker
+│   ├── app.py                                          API au format Streamlit/Docker
+│   ├── Dockerfile                                      initialisation conteneur Docker
+│   ├── docs_page.py                                    code pour générer le /docs
+│   ├── model.joblib                                    modèle 'champion' de prédiction 
+│   ├── model_info.json                                 info sur le modèle 'champion'
+│   ├── README.md                                       initialisation API pour HuggingFace
+│   └── requirements.txt                                liste des librairies nécessaires à l'API
+├── api_gradio/
+│   ├── app.py                                          API au format Gradio
+│   ├── docs_page.py                                    code pour générer le /docs
+│   ├── model.joblib                                    modèle 'champion' de prédiction 
+│   ├── model_info.json                                 info sur le modèle 'champion'
+│   ├── README.md                                       initialisation API pour HuggingFace
+│   └── requirements.txt                                liste des librairies nécessaires à l'API
+├── dashboard/
+│   ├── .dockerignore                                   liste des exclusions pour image docker
+│   ├── app.py                                          dashboard au format Streamlit/Docker
+│   ├── Dockerfile                                      initialisation conteneur Docker
+│   ├── README.md                                       initialisation dashboard pour HuggingFace
+│   ├── requirements.txt                                liste des librairies nécessaires au dashboard
+│   └── data
+│       └── get_around_delay_analysis.xlsx              données source
+├── dashboard_gradio/
+│   ├── app.py                                          dashboard au format Gradio
+│   ├── README.md                                       initialisation dashboard pour HuggingFace
+│   ├── requirements.txt                                liste des librairies nécessaires au dashboard
+│   └── data
+│       └── get_around_delay_analysis.xlsx              données source
+├── documentation                                     
+│   └── BLOC 5 - Getaround.pdf                          version pdf du notebook
 ├── environnement/
-│   ├── installer.py                            installation des librairies
-│   └── requirements.txt                        liste des librairies utilisées
+│   ├── installer.py                                    installation des librairies
+│   └── requirements.txt                                liste des librairies utilisées
 └── images/
-│   └── xxx.png                                 logo xxxx
+│   └── logo_getaround.png                              logo GetAround
 └── presentation/
-│   ├── BLOC X - xxxxxx Google Slide            raccourci présentation sous Google Slide
-│   └── BLOC X - xxxxxx.pptx                    powerpoint présentation
+│   ├── BLOC 5 - Presentation - Getaround Google Slide  raccourci présentation sous Google Slide
+│   ├── BLOC 5 - Presentation - Getaround.pdf           pdf présentation
+│   └── BLOC 5 - Presentation - Getaround.pptx          powerpoint présentation
 └── sources/
-    ├── xxx.xxx                                 xxx
-    ├── autres                                  autre
-    └── autre                                   autre
+    ├── get_around_delay_analysis.xlsx                  fichier source des délais
+    └── get_around_pricing_project.csv                  fichier source des prix
 ```
 
 
@@ -161,13 +279,9 @@ Dans le notebook, la première cellule met à jour `pip` puis exécute `environn
 
 ### Exécution
 
-1. Ouvrir `BLOC X - xxxxxx.ipynb` dans Jupyter ou VS Code.
+1. Ouvrir `BLOC 5 - Getaround.ipynb` dans Jupyter ou VS Code.
 2. Exécuter les cellules dans l'ordre, de haut en bas.
-3. Les sections du notebook suivent le déroulement décrit plus haut : xxx, xxx, ....
-
-## Conformité au RGPD
-
-blabla
+3. Les sections du notebook suivent le déroulement décrit plus haut.
 
 
 ## Stack technique
@@ -175,21 +289,27 @@ blabla
 ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
 ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white)
 ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white)
+![Plotly](https://img.shields.io/badge/Plotly-%233F4F75.svg?style=for-the-badge&logo=plotly&logoColor=white)
+![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-FFD21E?style=for-the-badge&logoColor=black)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Gradio](https://img.shields.io/badge/Gradio-F97316?style=for-the-badge&logo=gradio&logoColor=white)
 
-Librairies principales : `xxx.xxx`
-
-
+Librairies principales : `mlflow`, `spaces`, `joblib`, `requests` ...
 
 
 ## Certification - Présentation du projet
 
-**Projet de certification - Bloc #XXXX**
+**Projet de certification - Bloc #5**
 
-- Ce projet fait partie des livrables obligatoires pour la validation du **Bloc X - ** du certificat de **Concepteur Développeur en Science des Données ou AIA**.
+- Ce projet fait partie des livrables obligatoires pour la validation du **Bloc 5 - 	Industrialisation d'un algorithme d'apprentissage automatique et automatisation des processus de décision** du certificat de **Concepteur Développeur en Science des Données**.
 
 
 **Présentation**
 <br> (Ctrl+clic pour ouvrir dans un nouvel onglet)
-- La présentation : <a href="https://docs.google.com/presentation/d/xxx/present" target="_blank">  Présentation BLOC X - xxxxxx (Google Slides) </a> ou 
-[`BLOC X - xxxxxx.pptx (PowerPoint)`](./presentation/BLOC%20XXXXXXX%20-%xxxxxx.pptx)
-- Le notebook : [`BLOC X - xxxxxx.ipynb`](./BLOC%202%20-%xxxxxx.ipynb)
+
+- La présentation : <a href="https://docs.google.com/presentation/d/xxxxxxxxxxxxxxxxxxxxxxx/present" target="_blank"> BLOC 5 - Getaround (Google Slides) </a> ou 
+[BLOC 5 - Getaround (PowerPoint)](./presentation/BLOC%205%20-%20Presentation%20-%20Getaround.pptx)
+ou 
+[BLOC 5 - Getaround (Pdf)](./presentation/BLOC%205%20-%20Presentation%20-%20Getaround.pdf)
+- Le notebook : [BLOC 5 - Getaround (Jupyter)](./BLOC%205%20-%20Getaround.ipynb) ou [BLOC 5 - Getaround (Pdf)](./documentation/BLOC%205%20-%20Getaround.pdf)

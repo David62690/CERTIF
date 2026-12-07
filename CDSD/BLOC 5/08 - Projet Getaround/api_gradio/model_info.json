@@ -1,0 +1,10 @@
+{
+  "registry_name": "getaround-pricing",
+  "alias": "champion",
+  "version": 27,
+  "run_id": "3443ccc278d64c209545fce7292dae5a",
+  "scikit_learn": "1.7.2",
+  "test_rmse": 16.849,
+  "test_mae": 10.763,
+  "test_r2": 0.752
+}

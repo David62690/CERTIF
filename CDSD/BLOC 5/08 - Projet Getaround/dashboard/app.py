@@ -47,7 +47,7 @@ def blocked_for(T, sc):
 b = blocked_for(threshold, scope)
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Locations bloquées", f"{len(b):,}", f"{len(b) / n_total:.1%} des locations")
-c2.metric("CA potentiellement affecté", f"{(b.state == 'ended').sum() / n_ended:.1%}")
+c2.metric("Locations affectées", f"{(b.state == 'ended').sum() / n_ended:.1%}")
 c3.metric("Cas problématiques résolus", f"{int(b.problem.sum())} / {n_problems}", f"{b.problem.sum() / n_problems:.0%}")
 c4.metric("Bloquées sans problème", f"{int((~b.problem).sum())}", help="Locations bloquées alors que le précédent n'était pas en retard")
 
@@ -64,14 +64,14 @@ with tab1:
     sim = pd.DataFrame(rows)
     cmap = {"Toutes": NIGHT, "Connect uniquement": TEAL, "Mobile uniquement": ORANGE}
     left, right = st.columns(2)
-    f1 = px.line(sim, x="seuil", y="ca", color="périmètre", color_discrete_map=cmap, title="Part du CA affectée (%)")
+    f1 = px.line(sim, x="seuil", y="ca", color="périmètre", color_discrete_map=cmap, title="Part des locations affectée (%)")
     f1.add_vline(x=threshold, line_dash="dot")
     left.plotly_chart(f1, width="stretch")
     f2 = px.line(sim, x="seuil", y="résolus", color="périmètre", color_discrete_map=cmap, title="Cas problématiques résolus (%)")
     f2.add_vline(x=threshold, line_dash="dot")
     right.plotly_chart(f2, width="stretch")
     f3 = px.line(sim, x="ca", y="résolus", color="périmètre", color_discrete_map=cmap,
-                 title="Compromis : cas résolus / CA affecté", labels={"ca": "CA affecté (%)", "résolus": "Cas résolus (%)"})
+                 title="Compromis : cas résolus / Locations affectées", labels={"ca": "Locations affectées (%)", "résolus": "Cas résolus (%)"})
     st.plotly_chart(f3, width="stretch")
 
 with tab2:
