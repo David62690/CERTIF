@@ -20,14 +20,15 @@
 4. [Déroulement du script](#déroulement-du-script)
 5. [Stockage](#stockage)
 6. [Résultats obtenus](#résultats-obtenus)
-6. [Structure du dépôt](#structure-du-dépôt)
-7. [Installation et exécution](#installation-et-exécution)
-8. [Stack technique](#stack-technique)
-9. [Certification / Présentation](#certification---présentation-du-projet)
+7. [Structure du dépôt](#structure-du-dépôt)
+8. [Installation et exécution](#installation-et-exécution)
+9. [Stack technique](#stack-technique)
+10. [Certification / Présentation](#certification-présentation-du-projet)
 
 ---
 
-## But du projet
+<a id="but-du-projet"></a>
+## But du projet [↑](#sommaire)
 Déployer un système de recommandation permettant de suggérer aux utilisateurs des produits complémentaires, similaires à ceux pour lesquels ils ont déjà manifesté un intérêt.  
 Améliorer la structure du catalogue de produits grâce à l'extraction de thématiques.
 
@@ -36,8 +37,8 @@ Pour cela nous allons :
 2. Construire un système de recommandation simple basé sur ces groupes.
 3. Extraire les thèmes latents du corpus avec la modélisation thématique (LSA).
 
-
-## Architecture du pipeline
+<a id="architecture-du-pipeline"></a>
+## Architecture du pipeline [↑](#sommaire)
 
 ```mermaid
 flowchart TD
@@ -49,14 +50,15 @@ flowchart TD
     F --> G["Modélisation thématique\nPipeline LSA"]
 ```
 
-## Sources de données
+<a id="sources-de-données"></a>
+## Sources de données [↑](#sommaire)
 
 | Source | Usage | Accès | Limite | Volume | Nb variables |
 |---|---|---|---|---|---|
 | Kaggle | Liste des produits |[sample-data.csv](https://www.kaggle.com/datasets/cclark/product-item-data)| | 500 | 2 |
 
-
-## Déroulement du script
+<a id="déroulement-du-script"></a>
+## Déroulement du script [↑](#sommaire)
 
 Tout le pipeline est exécuté depuis le notebook `BLOC 3 - North Face.ipynb`, dans l'ordre ci-dessous.
 
@@ -76,12 +78,13 @@ Tout le pipeline est exécuté depuis le notebook `BLOC 3 - North Face.ipynb`, d
    - Visualisation
 8. Synthèse et conclusions
 
-## Stockage
+<a id="stockage"></a>
+## Stockage [↑](#sommaire)
 
 **`sources/sample-data.csv`** Fichier source 
 
-
-## Résultats obtenus
+<a id="résultats-obtenus"></a>
+## Résultats obtenus [↑](#sommaire)
 **Partie 1 - Clustering DBSCAN :**
 L'algorithme a identifié des clusters cohérents avec un faible taux d'outliers. 
 
@@ -91,7 +94,8 @@ La fonction `find_similar_items` propose les 5 produits les plus similaires au s
 **Partie 3 - Modélisation thématique LSA :**
 Cette modélisation est complémentaire au clustering car elle permet une représentation multi-thèmes de chaque produit.
 
-## Structure du dépôt
+<a id="structure-du-dépôt"></a>
+## Structure du dépôt [↑](#sommaire)
 
 
 ```
@@ -115,8 +119,8 @@ CERTIF/CDSD/BLOC 3/06 - Projet North Face/
 
 ```
 
-
-## Installation et exécution
+<a id="installation-et-exécution"></a>
+## Installation et exécution [↑](#sommaire)
 
 ### Prérequis
 
@@ -147,8 +151,8 @@ Dans le notebook, la première cellule met à jour `pip` puis exécute `environn
 2. Exécuter les cellules dans l'ordre, de haut en bas.
 3. Les sections du notebook suivent le déroulement décrit plus haut.
 
-
-## Stack technique
+<a id="stack-technique"></a>
+## Stack technique [↑](#sommaire)
 
 ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
 ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white)
@@ -161,8 +165,8 @@ Dans le notebook, la première cellule met à jour `pip` puis exécute `environn
 
 Librairies principales : `TfidfVectorizer`, `DBSCAN`, `cosine_similarity` ...
 
-
-## Certification - Présentation du projet
+<a id="certification-présentation-du-projet"></a>
+## Certification - Présentation du projet [↑](#sommaire)
 
 **Projet de certification - Bloc #3**
 

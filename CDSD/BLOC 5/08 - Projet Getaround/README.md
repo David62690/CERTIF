@@ -24,18 +24,19 @@
 8. [Structure du dépôt](#structure-du-dépôt)
 9. [Installation et exécution](#installation-et-exécution)
 10. [Stack technique](#stack-technique)
-11. [Certification / Présentation](#certification---présentation-du-projet)
+11. [Certification / Présentation](#certification-présentation-du-projet)
 
 ---
 
-## But du projet
+<a id="but-du-projet"></a>
+## But du projet [↑](#sommaire)
 Le service client a décidé d'instaurer un délai minimal entre deux locations afin de réduire les attentes et possibles annulations de location de véhicule.  
 Il nous est demandé de trouver le juste équilibre de ce délai pour réduire le mécontentement de la clientèle tout en minimisant l'impact négatif éventuel sur les revenus de Getaround et des propriétaires.  
   
 De plus, l'équipe DataScience souhaite avoir une API proposant des prix optimaux aux propriétaires de véhicules, en s'appuyant sur le machine learning.
 
-
-## Architecture du pipeline
+<a id="architecture-du-pipeline"></a>
+## Architecture du pipeline [↑](#sommaire)
 
 ```mermaid
 flowchart TD
@@ -74,7 +75,8 @@ flowchart TD
     F --> V
 ```
 
-## Sources de données
+<a id="sources-de-données"></a>
+## Sources de données [↑](#sommaire)
 
 | Source | Usage | Accès | Limite | Volume | Nb variables |
 |---|---|---|---|---|---|
@@ -82,7 +84,8 @@ flowchart TD
 | Jedha | Liste tarifs | [get_around_pricing_project.csv](https://full-stack-assets.s3.eu-west-3.amazonaws.com/Deployment/get_around_pricing_project.csv) | | 4 843 | 14 |
 
 
-## Déroulement du script
+<a id="déroulement-du-script"></a>
+## Déroulement du script [↑](#sommaire)
 
 Tout le pipeline est exécuté depuis le notebook `BLOC 5 - Getaround.ipynb`, dans l'ordre ci-dessous.
 1. Installation  
@@ -105,8 +108,8 @@ Tout le pipeline est exécuté depuis le notebook `BLOC 5 - Getaround.ipynb`, da
 7. Adresses API et dashboard
 8. Conclusions 
 
-
-## Stockage
+<a id="stockage"></a>
+## Stockage [↑](#sommaire)
 
 **`sources/get_around_delay_analysis.xlsx`** Fichier des délais  
 **`sources/get_around_pricing_project.csv`** Fichier des prix  
@@ -119,7 +122,8 @@ Tout le pipeline est exécuté depuis le notebook `BLOC 5 - Getaround.ipynb`, da
 
 **`mlruns/`** répertoire expériences, run, paramètres des modèles
 
-## Résultats obtenus
+<a id="résultats-obtenus"></a>
+## Résultats obtenus [↑](#sommaire)
 
 
 | | Résultat |
@@ -128,8 +132,8 @@ Tout le pipeline est exécuté depuis le notebook `BLOC 5 - Getaround.ipynb`, da
 | **Pricing** | Modèle suivi dans MLflow, R² ≈ 0,75, erreur moyenne ≈ 11 €/jour |
 | **Industrialisation** | MLflow (traçabilité), API FastAPI documentée, environnement figé (Dockerfile), déploiement Hugging Face |
 
-
-## API et dashboard
+<a id="api-et-dashboard"></a>
+## API et dashboard [↑](#sommaire)
 
 - Version Docker/Streamlit sous HuggingFace  
     - Dashboard : https://davidformation-dashboard-getaround.hf.space
@@ -203,7 +207,8 @@ Tout le pipeline est exécuté depuis le notebook `BLOC 5 - Getaround.ipynb`, da
                 print(r.json())
                 ```
 
-## Structure du dépôt
+<a id="structure-du-dépôt"></a>
+## Structure du dépôt [↑](#sommaire)
 
 
 ```
@@ -259,7 +264,8 @@ CERTIF/CDSD/BLOC 5/08 - Projet Getaround/
 ```
 
 
-## Installation et exécution
+<a id="installation-et-exécution"></a>
+## Installation et exécution [↑](#sommaire)
 
 ### Prérequis
 
@@ -290,8 +296,8 @@ Dans le notebook, la première cellule met à jour `pip` puis exécute `environn
 2. Exécuter les cellules dans l'ordre, de haut en bas.
 3. Les sections du notebook suivent le déroulement décrit plus haut.
 
-
-## Stack technique
+<a id="stack-technique"></a>
+## Stack technique [↑](#sommaire)
 
 ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
 ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white)
@@ -302,10 +308,10 @@ Dans le notebook, la première cellule met à jour `pip` puis exécute `environn
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 ![Gradio](https://img.shields.io/badge/Gradio-F97316?style=for-the-badge&logo=gradio&logoColor=white)
 
-Librairies principales : `mlflow`, `spaces`, `joblib`, `requests` ...
+Librairies principales : `mlflow`, `spaces`, `joblib` ...
 
-
-## Certification - Présentation du projet
+<a id="certification-présentation-du-projet"></a>
+## Certification - Présentation du projet [↑](#sommaire)
 
 **Projet de certification - Bloc #5**
 

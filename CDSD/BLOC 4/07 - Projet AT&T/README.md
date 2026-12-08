@@ -20,18 +20,19 @@
 4. [Déroulement du script](#déroulement-du-script)
 5. [Stockage](#stockage)
 6. [Résultats obtenus](#résultats-obtenus)
-6. [Structure du dépôt](#structure-du-dépôt)
-7. [Installation et exécution](#installation-et-exécution)
-8. [Stack technique](#stack-technique)
-9. [Certification / Présentation](#certification---présentation-du-projet)
+7. [Structure du dépôt](#structure-du-dépôt)
+8. [Installation et exécution](#installation-et-exécution)
+9. [Stack technique](#stack-technique)
+10. [Certification / Présentation](#certification-présentation-du-projet)
 
 ---
 
-## But du projet
+<a id="but-du-projet"></a>
+## But du projet [↑](#sommaire)
 Pouvoir prédire si un sms est légitime (ham) ou non (spam) grâce à des modèles d'apprentissage profond.
 
-
-## Architecture du pipeline
+<a id="architecture-du-pipeline"></a>
+## Architecture du pipeline [↑](#sommaire)
 
 ```mermaid
 flowchart TD
@@ -48,14 +49,15 @@ flowchart TD
     H --> I["Conclusions"]
 ```
 
-## Sources de données
+<a id="sources-de-données"></a>
+## Sources de données [↑](#sommaire)
 
 | Source | Usage | Accès | Limite | Volume | Nb variables |
 |---|---|---|---|---|---|
 | Jedha | Liste SMS | [spam.csv](https://full-stack-bigdata-datasets.s3.eu-west-3.amazonaws.com/Deep+Learning/project/spam.csv) | | 5 572 | 5 |
 
-
-## Déroulement du script
+<a id="déroulement-du-script"></a>
+## Déroulement du script [↑](#sommaire)
 
 Tout le pipeline est exécuté depuis le notebook `BLOC 4 - AT&T.ipynb`, dans l'ordre ci-dessous.
 1. Installation
@@ -78,21 +80,22 @@ Tout le pipeline est exécuté depuis le notebook `BLOC 4 - AT&T.ipynb`, dans l'
 8. Comparaison des modèles
 9. Conclusion
 
-
-## Stockage
+<a id="stockage"></a>
+## Stockage [↑](#sommaire)
 
 **`sources/spam.csv`** Fichier source  
 **`archivePyTorch/embeddings_distilbert.pt`** Sauvegarde vecteurs Distilbert
 
-
-## Résultats obtenus
+<a id="résultats-obtenus"></a>
+## Résultats obtenus [↑](#sommaire)
 Une baseline TF-IDF + régression logistique égale ou dépasse des réseaux bien plus lourds (F1 test de 0.9688 contre 0.8584 à 0.9231), car le spam se reconnaît surtout à ses mots et à ses chiffres, pas à leur ordre. DistilBERT gelé a la meilleure AUC (0.9979) et le meilleur rappel (0.9796), mais son F1 au seuil de 0.5 (0.9231) reste inférieur à celui de TF-IDF, faute d'un seuil adapté (14 SMS légitimes bloqués).
 
 Limites : un seul découpage, seulement 98 spams en test (IC95 de TF-IDF chevauchant ceux de DistilBERT et du modèle 1, seul le BiLSTM est nettement distancé), jeu de données ancien en anglais.
 
 Perspectives : choisir le seuil sur la validation, fine-tuner les dernières couches de DistilBERT, validation croisée.
 
-## Structure du dépôt
+<a id="structure-du-dépôt"></a>
+## Structure du dépôt [↑](#sommaire)
 
 
 ```
@@ -117,8 +120,8 @@ CERTIF/CDSD/BLOC 4/07 - Projet AT&T/
     └── spam.csv                                   fichier source
 ```
 
-
-## Installation et exécution
+<a id="installation-et-exécution"></a>
+## Installation et exécution [↑](#sommaire)
 
 ### Prérequis
 
@@ -149,7 +152,8 @@ Dans le notebook, la première cellule met à jour `pip` puis exécute `environn
 2. Exécuter les cellules dans l'ordre, de haut en bas.
 3. Les sections du notebook suivent le déroulement décrit plus haut.
 
-## Stack technique
+<a id="stack-technique"></a>
+## Stack technique [↑](#sommaire)
 
 ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
 ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white)
@@ -163,8 +167,8 @@ Dans le notebook, la première cellule met à jour `pip` puis exécute `environn
 
 Librairies principales : `keras`, `Transformers`, `TfidfVectorizer`, `TensorDataset`, `AutoTokenizer`
 
-
-## Certification - Présentation du projet
+<a id="certification-présentation-du-projet"></a>
+## Certification - Présentation du projet [↑](#sommaire)
 
 **Projet de certification - Bloc #4**
 

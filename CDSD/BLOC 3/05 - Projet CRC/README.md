@@ -20,18 +20,19 @@
 4. [Déroulement du script](#déroulement-du-script)
 5. [Stockage](#stockage)
 6. [Résultats obtenus](#résultats-obtenus)
-6. [Structure du dépôt](#structure-du-dépôt)
-7. [Installation et exécution](#installation-et-exécution)
-8. [Stack technique](#stack-technique)
-9. [Certification / Présentation](#certification---présentation-du-projet)
+7. [Structure du dépôt](#structure-du-dépôt)
+8. [Installation et exécution](#installation-et-exécution)
+9. [Stack technique](#stack-technique)
+10. [Certification / Présentation](#certification-présentation-du-projet)
 
 ---
 
-## But du projet
+<a id="but-du-projet"></a>
+## But du projet [↑](#sommaire)
 Tester plusieurs modèles de prédiction, sélectionner le plus performant en utilisant la métrique du **F1-score**, et enfin proposer différentes actions concrètes et recommandations que l'équipe du site pourrait mettre en place pour améliorer le taux de conversion.
 
-
-## Architecture du pipeline
+<a id="architecture-du-pipeline"></a>
+## Architecture du pipeline [↑](#sommaire)
 
 ```mermaid
 flowchart TD
@@ -46,16 +47,16 @@ flowchart TD
     I["conversion_data_test.csv\nJeu non étiqueté"] --> H
     H --> K["Fichier 'challenge'"]
 ```
-
-## Sources de données
+<a id="sources-de-données"></a>
+## Sources de données [↑](#sommaire)
 
 | Source | Usage | Accès | Limite | Volume | Nb variables |
 |---|---|---|---|---|---|
 | Jedha | Jeu étiqueté | [conversion_data_train.csv](https://julie-resources.s3.eu-west-3.amazonaws.com/full-stack-full-time/projects-supervised-machine-learning-ft/conversion-rate-challenge-ft/conversion_data_train.csv) | | 284580 | 6 |
 | Jedha | Jeu à prédire | [conversion_data_test.csv](https://julie-resources.s3.eu-west-3.amazonaws.com/full-stack-full-time/projects-supervised-machine-learning-ft/conversion-rate-challenge-ft/conversion_data_test.csv) | | 31620 | 5 |
 
-
-## Déroulement du script
+<a id="déroulement-du-script"></a>
+## Déroulement du script [↑](#sommaire)
 
 Tout le pipeline est exécuté depuis le notebook `BLOC 3 - CRC.ipynb`, dans l'ordre ci-dessous.
 
@@ -85,8 +86,8 @@ Tout le pipeline est exécuté depuis le notebook `BLOC 3 - CRC.ipynb`, dans l'o
    - Prédiction sur données non étiquetées
    - Création fichier challenge
 
-
-## Stockage
+<a id="stockage"></a>
+## Stockage [↑](#sommaire)
 
 **`source/conversion_data_train.csv`** Fichier source avec étiquette
 
@@ -94,7 +95,8 @@ Tout le pipeline est exécuté depuis le notebook `BLOC 3 - CRC.ipynb`, dans l'o
 
 **`source/fichier_challenge.csv`** Fichier 'challenge' en sortie 
 
-## Résultats obtenus
+<a id="résultats-obtenus"></a>
+## Résultats obtenus [↑](#sommaire)
   1. **Engagement (nombre de pages visitées)** : de très loin le facteur n°1. Inciter les visiteurs à consulter davantage de pages (articles liés, recommandations ...) serait le levier le plus puissant. (40% des visiteurs ne consultent que 1 à 3 pages et ne convertissent quasiment jamais)
   2. **Nouveaux utilisateurs** : leurs chances de conversion sont ≈ 5 fois plus faibles que celles des récurrents. Proposer l'inscription plus tôt et mieux (bandeau, pop-up après quelques pages lues) peut réduire l'écart.
   3. **Chine** : C'est le plus gros manque à gagner : à investiguer en priorité (langue, contenu, parcours d'inscription, accessibilité du site depuis la Chine).
@@ -105,7 +107,8 @@ Le levier le plus puissant est d'augmenter le nombre de pages visitées par sess
 Améliorer la navigation interne du site est la priorité absolue pour améliorer le taux
 de conversion à court terme.
 
-## Structure du dépôt
+<a id="structure-du-dépôt"></a>
+## Structure du dépôt [↑](#sommaire)
 
 
 ```
@@ -130,8 +133,8 @@ CERTIF/CDSD/BLOC 3/05 - Projet CRC/
     └── fichier_challenge.csv                      fichie de sortie
 ```
 
-
-## Installation et exécution
+<a id="installation-et-exécution"></a>
+## Installation et exécution [↑](#sommaire)
 
 ### Prérequis
 
@@ -159,8 +162,8 @@ Dans le notebook, la première cellule met à jour `pip` puis exécute `environn
 2. Exécuter les cellules dans l'ordre, de haut en bas.
 3. Les sections du notebook suivent le déroulement décrit plus haut.
 
-
-## Stack technique
+<a id="stack-technique"></a>
+## Stack technique [↑](#sommaire)
 
 ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
 ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white)
@@ -171,8 +174,8 @@ Dans le notebook, la première cellule met à jour `pip` puis exécute `environn
 
 Librairies principales : `train_test_split`,`GridSearchCV`,`Pipeline`,`LogisticRegression`,`RandomForestClassifier`,`HistGradientBoostingClassifier` ...
 
-
-## Certification - Présentation du projet
+<a id="certification-présentation-du-projet"></a>
+## Certification - Présentation du projet [↑](#sommaire)
 
 **Projet de certification - Bloc #3**
 
