@@ -308,7 +308,7 @@ Librairies principales : `mlflow`, `spaces`, `joblib`, `requests` ...
 **Présentation**
 <br> (Ctrl+clic pour ouvrir dans un nouvel onglet)
 
-- La présentation : <a href="https://docs.google.com/presentation/d/xxxxxxxxxxxxxxxxxxxxxxx/present" target="_blank"> BLOC 5 - Getaround (Google Slides) </a> ou 
+- La présentation : <a href="https://docs.google.com/presentation/d/1qwtonhb68CPHdcsTbZW8E479rIswwTHrvp0nktTfXDc/present" target="_blank"> BLOC 5 - Getaround (Google Slides) </a> ou 
 [BLOC 5 - Getaround (PowerPoint)](./presentation/BLOC%205%20-%20Presentation%20-%20Getaround.pptx)
 ou 
 [BLOC 5 - Getaround (Pdf)](./presentation/BLOC%205%20-%20Presentation%20-%20Getaround.pdf)
