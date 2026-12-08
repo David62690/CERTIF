@@ -28,7 +28,8 @@
 
 ---
 
-## But du projet
+<a id="but-du-projet"></a>
+## But du projet [↑](#sommaire)
 Le département marketing de **Tinder** fait face à une diminution du taux de matchmaking ("matchs"). Afin d'en comprendre les causes, une grande étude de *speed dating* a été menée. Chaque participant effectue des rencontres de 4 minutes et indique s'il souhaite revoir son/sa partenaire pour un second rendez-vous, tout en évaluant plusieurs attributs (Attractivité, Sincérité, Intelligence, Fun, Ambition, Intérêts Partagés).
 
 Ce projet va donc analyser les données collectées lors de l'expérience menée par l'université de Columbia entre 2002 et 2004 pour identifier les facteurs influençant la décision de prise d'un second rendez-vous.
@@ -43,23 +44,23 @@ Pour nous aider dans la démarche le département marketing s'est posé les ques
 | Q4 | Les gens peuvent-ils estimer correctement leur valeur perçue sur le marché des rencontres ? |
 | Q5 | Vaut-il mieux être le premier ou le dernier speed date de la soirée ? |
 
-
-## Architecture du pipeline
+<a id="architecture-du-pipeline"></a>
+## Architecture du pipeline [↑](#sommaire)
 
 ```mermaid
 flowchart TD
     A["Etude expérience speed dating<br/><i>fichier csv</i>"] --> B["Chargement<br/><i>Pandas</i>"]
     B --> C["Analyse et conclusion"]
 ```
-
-## Sources de données
+<a id="sources-de-données"></a>
+## Sources de données [↑](#sommaire)
 
 | Source | Usage | Accès | Limite | Volume | Nb variables
 |---|---|---|---|---|---|
 | Columbia University | Détail des rencontres | [fichier csv (Julie)](https://full-stack-assets.s3.eu-west-3.amazonaws.com/M03-EDA/Speed+Dating+Data.csv) |  | 8 378 | 195 |
 
-
-## Déroulement du script
+<a id="déroulement-du-script"></a>
+## Déroulement du script [↑](#sommaire)
 
 Tout le pipeline est exécuté depuis le notebook `BLOC 2 - Tinder.ipynb`, dans l'ordre ci-dessous.
 1. Installation
@@ -86,16 +87,16 @@ Tout le pipeline est exécuté depuis le notebook `BLOC 2 - Tinder.ipynb`, dans 
    - Décision à 'Oui' par tranche d'âge et genre.
 7. Conclusions et recommandations
 
-
-## Stockage
+<a id="stockage"></a>
+## Stockage [↑](#sommaire)
 
 **`sources/Speed+Dating+Data.csv`** Fichier source résultant de l'étude
 
 **`sources/Speed+Dating+Data+Key.doc`** Dictionnaire de définition des différentes colonnes du csv
 
 
-
-## Résultats obtenus
+<a id="résultats-obtenus"></a>
+## Résultats obtenus [↑](#sommaire)
 ### Synthèse des réponses aux 5 questions
 
 | Question | Réponse | 
@@ -123,8 +124,8 @@ La fatigue décisionnelle se traduit par un déclin léger mais régulier du tau
 **5. Travailler la perception de soi des utilisateurs**  
 Le biais d'auto-complaisance (surestimation systématique) crée des attentes irréalistes et génère des frustrations. Des fonctionnalités de feedback anonymisé ou de calibration du profil pourraient aider les utilisateurs à mieux se positionner sur le marché.
 
-
-## Structure du dépôt
+<a id="structure-du-dépôt"></a>
+## Structure du dépôt [↑](#sommaire)
 
 
 ```
@@ -149,8 +150,8 @@ CERTIF/CDSD/BLOC 2/02 - Projet Tinder/
     └── Speed+Dating+Data.csv                         données de l'étude
 ```
 
-
-## Installation et exécution
+<a id="installation-et-exécution"></a>
+## Installation et exécution [↑](#sommaire)
 
 ### Prérequis
 
@@ -178,14 +179,15 @@ Dans le notebook, la première cellule met à jour `pip` puis exécute `environn
 2. Exécuter les cellules dans l'ordre, de haut en bas.
 3. Les sections du notebook suivent le déroulement décrit plus haut : nettoyage, normalisation, statistiques générales, analyse du match, réponses aux questions, analyse approfondie et conclusion.
 
-## Conformité au RGPD
+<a id="conformité-au-rgpd"></a>
+## Conformité au RGPD [↑](#sommaire)
 
 Les données analysées intègrent des variables personnelles sensibles au sens du RGPD (origine raciale, âge, genre). Néanmoins, le jeu de données est préalablement pseudonymisé : chaque individu est identifié par un simple numéro (iid), sans nom ni information de contact.
 
 L'exploitation de ces données se limite strictement à une finalité statistique et agrégée, excluant toute tentative de réidentification. Les attributs sensibles, comme l'origine raciale étudiée en Q3, sont exclusivement mobilisés pour répondre aux exigences de la recherche.
 
-
-## Stack technique
+<a id="stack-technique"></a>
+## Stack technique [↑](#sommaire)
 
 ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
 ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white)
@@ -197,8 +199,8 @@ Librairies principales : `matplotlib.pyplot`
 
 
 
-
-## Certification - Présentation du projet
+<a id="certification---présentation-du-projet"></a>
+## Certification - Présentation du projet [↑](#sommaire)
 
 **Projet de certification - Bloc #2**
 

@@ -26,37 +26,37 @@
 10. [Certification / Présentation](#certification---présentation-du-projet)
 
 ---
-
-## But du projet
+<a id="but-du-projet"></a>
+## But du projet [↑](#sommaire)
 L'entreprise Ubisoft souhaite lancer un nouveau jeu vidéo. On nous demande de réaliser une analyse 
 globale des jeux disponibles sur la plateforme Steam, afin de mieux comprendre l'écosystème du jeu vidéo 
 et les tendances actuelles.
 
-
-## Architecture du pipeline
+<a id="architecture-du-pipeline"></a>
+## Architecture du pipeline [↑](#sommaire)
 
 ```mermaid
 flowchart TD
     A["steam_game_output.json AWS/S3"] --> B["Databricks"]
     A --> C["VSCode/Jupyter"]
 ```
-
-## Sources de données
+<a id="sources-de-données"></a>
+## Sources de données [↑](#sommaire)
 
 | Source | Usage | Accès | Limite | Volume | Nb variables |
 | :--- | :--- | :--- | :--- | :---: | :---: |
 | AWS/S3 | Détail des jeux proposés par Steam | s3://full-stack-bigdata-datasets/Big_Data/Project_Steam/steam_game_output.json | ---  | 55 691 | 469 |
 
-
-## Déroulement du script
+<a id="déroulement-du-script"></a>
+## Déroulement du script [↑](#sommaire)
 
 Tout le pipeline est exécuté depuis le notebook `BLOC 02 - Steam.ipynb`, dans l'ordre ci-dessous.
 1. Installation (si utilisation en local sous VSCode)
 2. Nettoyage et normalisation
 3. Statistiques
 
-
-## Résultats obtenus
+<a id="résultats-obtenus"></a>
+## Résultats obtenus [↑](#sommaire)
 
 Voir les résultats dans le notebook sous Databricks
 <a href="https://dbc-afd8a2d3-3455.cloud.databricks.com/editor/notebooks/4053449779328348?o=7474659445713104" target="_blank">  ipynb</a>
@@ -72,8 +72,8 @@ Voici un aperçu des résultats obtenus sous databricks :
 
 ![Exemple de stats sur les plateformes](./images/exemple_stats_plateformes.png)
 
-
-## Réponses aux questions
+<a id="réponses-aux-questions"></a>
+## Réponses aux questions [↑](#sommaire)
 
 ### Globales
 | Question | Résultat | |
@@ -123,7 +123,7 @@ Voici un aperçu des résultats obtenus sous databricks :
 
 ---
 
-## Recommandations pour Ubisoft
+### Recommandations pour Ubisoft
 
 - **Genre** : Action / Adventure (le plus lucratif)
 - **Plateforme** : Windows en priorité, Mac recommandé pour se différencier éventuellement
@@ -131,8 +131,8 @@ Voici un aperçu des résultats obtenus sous databricks :
 - **Langues** : EN + DE + FR
 
 
-
-## Structure du dépôt
+<a id="structure-du-dépôt"></a>
+## Structure du dépôt [↑](#sommaire)
 
 
 ```
@@ -159,8 +159,8 @@ CERTIF/CDSD/BLOC 2/03 - Projet Steam/
     └── BLOC 2 - Presentation - Steam.pptx          powerpoint présentation
 ```
 
-
-## Installation et exécution
+<a id="installation-et-exécution"></a>
+## Installation et exécution [↑](#sommaire)
 
 ### Prérequis
 
@@ -191,7 +191,8 @@ Dans le notebook, la première cellule met à jour `pip` puis exécute `environn
 2. Exécuter les cellules dans l'ordre, de haut en bas.
 3. Les sections du notebook suivent le déroulement décrit plus haut : initialisation, nettoyage et normalisation puis statistiques.
 
-## Stack technique
+<a id="stack-technique"></a>
+## Stack technique [↑](#sommaire)
 
 ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
 ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white)
@@ -200,8 +201,8 @@ Dans le notebook, la première cellule met à jour `pip` puis exécute `environn
 
 Librairies principales : `json`,`pyspark.sql (functions)`
 
-
-## Certification - Présentation du projet
+<a id="certification---présentation-du-projet"></a>
+## Certification - Présentation du projet [↑](#sommaire)
 
 **Projet de certification - Bloc #2**
 

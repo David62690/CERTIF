@@ -31,7 +31,8 @@
 
 ---
 
-## But du projet
+<a id="but-du-projet"></a>
+## But du projet [↑](#sommaire)
 L'équipe marketing de Kayak souhaite un outil permettant d'obtenir facilement les **5 meilleures destinations** de France pour la semaine à venir, en fonction de la météo, et de présenter les **20 meilleurs hôtels** (4 par destination) pour ces destinations.
 
 Il n'existe aucune source de données toute prête : tout le jeu de données est donc **construit de bout en bout** :
@@ -44,7 +45,8 @@ Il n'existe aucune source de données toute prête : tout le jeu de données est
 6. stocker les données brutes dans un data lake, puis les données nettoyées dans un data warehouse ;
 7. représenter le tout sur des cartes interactives.
 
-## Architecture du pipeline
+<a id="architecture-du-pipeline"></a>
+## Architecture du pipeline [↑](#sommaire)
 
 ```mermaid
 flowchart TD
@@ -59,8 +61,8 @@ flowchart TD
     H --> I[("Data Warehouse<br/>AWS RDS PostgreSQL")]
     I --> J["Visualisation<br/>cartes Folium"]
 ```
-
-## Sources de données
+<a id="sources-de-données"></a>
+## Sources de données [↑](#sommaire)
 
 | Source | Usage | Accès | Limite | Volume | Nb variables |
 |---|---|---|---|---|---|
@@ -69,8 +71,8 @@ flowchart TD
 | [OpenWeatherMap](https://openweathermap.org/appid) | Prévisions météo détaillées sur 8 jours (aujourd'hui + 7) | API One Call 3.0 | 1 000 requêtes / jour (offre gratuite) | 280 | 28 |
 | [Booking.com](https://www.booking.com) | Hôtels : nom, adresse, note, nombre d'avis, description, image, lien, GPS | Scraping Selenium + BeautifulSoup | Protections anti-robot | 20 | 10 |
 
-
-## Déroulement du script
+<a id="déroulement-du-script"></a>
+## Déroulement du script [↑](#sommaire)
 
 Tout le pipeline est exécuté depuis le notebook `BLOC 1 - Kayak.ipynb`, dans l'ordre ci-dessous.
 
@@ -132,8 +134,8 @@ Création du bucket s'il n'existe pas, puis envoi :
 
 Voir [Visualisations](#visualisations).
 
-
-## Score de voyage
+<a id="score-de-voyage"></a>
+## Score de voyage [↑](#sommaire)
 
 Chaque destination reçoit, pour chaque jour, un score sur 10 combinant cinq critères. Les valeurs qui varient dans la journée (température, vent, pluie) sont moyennées avec une pondération **25 % matin / 50 % après-midi / 25 % soir**.
 
@@ -147,14 +149,14 @@ Chaque destination reçoit, pour chaque jour, un score sur 10 combinant cinq cri
 
 Le **score de la destination** est la moyenne de ses scores journaliers sur la période.
 
-
-## Stockage
+<a id="stockage"></a>
+## Stockage [↑](#sommaire)
 
 - **Data lake (AWS S3)** : données brutes et intermédiaires conservées telles quelles (JSON des sources, CSV des DataFrames), pour pouvoir rejouer les transformations.
 - **Data warehouse (AWS RDS, PostgreSQL)** : données nettoyées, structurées en 4 tables prêtes à être interrogées en SQL par l'équipe marketing.
 
-
-## Visualisations
+<a id="visualisations"></a>
+## Visualisations [↑](#sommaire)
 
 Les cartes sont générées avec **Folium** (OpenStreetMap) :
 
@@ -164,8 +166,8 @@ Les cartes sont générées avec **Folium** (OpenStreetMap) :
 
 Les cartes interactives ne s'affichent pas dans GitHub : une version PDF du notebook est fournie dans `documentation/`.
 
-
-## Résultats obtenus
+<a id="résultats-obtenus"></a>
+## Résultats obtenus [↑](#sommaire)
 
 Période analysée : **30/10/2026 au 06/11/2026**.
 
@@ -177,8 +179,8 @@ Période analysée : **30/10/2026 au 06/11/2026**.
 | 4 | Uzès | 6,5 |
 | 5 | Le Havre | 6,4 |
 
-
-## Structure du dépôt
+<a id="structure-du-dépôt"></a>
+## Structure du dépôt [↑](#sommaire)
 
 
 ```
@@ -209,8 +211,8 @@ CERTIF/CDSD/BLOC 1/01 - Projet Kayak/
 
 ```
 
-
-## Installation et exécution
+<a id="installation-et-exécution"></a>
+## Installation et exécution [↑](#sommaire)
 
 ### Prérequis
 
@@ -281,8 +283,8 @@ S3_BUCKET_NAME=nom-de-votre-bucket
 
 > **Attention :** l'offre gratuite OpenWeatherMap est limitée à 1 000 requêtes par jour. Une exécution complète en consomme environ 35. La création d'une instance RDS peut prendre 5 à 10 minutes et génère des coûts AWS : pensez à l'arrêter ou la supprimer après usage.
 
-
-## Conformité au RGPD
+<a id="conformité-au-rgpd"></a>
+## Conformité au RGPD [↑](#sommaire)
 
 Le projet ne collecte **aucune donnée personnelle** de personne physique. Les données sont publiques et non nominatives (villes, météo, fiches d'établissements). Principes appliqués :
 
@@ -291,8 +293,8 @@ Le projet ne collecte **aucune donnée personnelle** de personne physique. Les d
 - cadences d'appel raisonnables (pauses entre les requêtes) ;
 - accès restreint à l'infrastructure de stockage.
 
-
-## Limites et perspectives
+<a id="limites-et-perspectives"></a>
+## Limites et perspectives [↑](#sommaire)
 
 **Limites**
 
@@ -309,8 +311,8 @@ Le projet ne collecte **aucune donnée personnelle** de personne physique. Les d
 - Planifier l'exécution pour alimenter la base chaque semaine et conserver un historique.
 - Rendre les pondérations du score paramétrables par l'équipe marketing.
 
-
-## Stack technique
+<a id="stack-technique"></a>
+## Stack technique [↑](#sommaire)
 
 ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
 ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white)
@@ -325,8 +327,8 @@ Librairies principales : `requests`, `boto3`, `sqlalchemy`, `psycopg2-binary`,  
 
 
 
-
-## Certification - Présentation du projet
+<a id="certification---présentation-du-projet"></a>
+## Certification - Présentation du projet [↑](#sommaire)
 
 **Projet de certification - Bloc #1**
 
