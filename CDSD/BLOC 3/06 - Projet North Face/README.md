@@ -125,8 +125,12 @@ CERTIF/CDSD/BLOC 3/06 - Projet North Face/
 ### Installation
 
 ```bash
-git clone <url-du-depot>
-cd "xx - Projet xxxxxx"
+git clone --filter=blob:none --no-checkout https://github.com/David62690/CERTIF.git
+cd CERTIF
+git sparse-checkout init --cone
+git sparse-checkout set "CDSD/BLOC 3"
+git checkout main
+cd "CDSD/BLOC 3/06 - Projet North Face"
 python -m venv .venv
 # Activer sous Windows : .venv\Scripts\activate
 # Activer sous Mac/Linux : source .venv/bin/activate

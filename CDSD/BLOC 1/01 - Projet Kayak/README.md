@@ -222,8 +222,12 @@ CERTIF/CDSD/BLOC 1/01 - Projet Kayak/
 ### Installation
 
 ```bash
-git clone <url-du-depot>
-cd "01 - Projet Kayak"
+git clone --filter=blob:none --no-checkout https://github.com/David62690/CERTIF.git
+cd CERTIF
+git sparse-checkout init --cone
+git sparse-checkout set "CDSD/BLOC 1"
+git checkout main
+cd "CDSD/BLOC 1/01 - Projet Kayak"
 pip install -r environnement/requirements.txt
 ```
 
