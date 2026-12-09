@@ -45,6 +45,13 @@ Il n'existe aucune source de données toute prête : tout le jeu de données est
 6. stocker les données brutes dans un data lake, puis les données nettoyées dans un data warehouse ;
 7. représenter le tout sur des cartes interactives.
 
+> 💡 **REMARQUES IMPORTANTES :**  
+> 
+> Le powerpoint de présentation a été réalisé pour une période de recherche des meilleures destinations du **30/10/2026 au 06/11/2026**  
+> Comme le pipeline est rejouable et s'appuie sur des prévisions météo mises à jour régulièrement, les résultats du notebook peuvent différer de ceux de la présentation.
+
+
+
 <a id="architecture-du-pipeline"></a>
 ## Architecture du pipeline [↑](#sommaire)
 
@@ -338,8 +345,13 @@ Librairies principales : `requests`, `boto3`, `sqlalchemy`, `psycopg2-binary`,  
 **Présentation**
 <br> (Ctrl+clic pour ouvrir dans un nouvel onglet)
 
-- La présentation : <a href="https://docs.google.com/presentation/d/1SQ1T7bAOV7a2zmJ-cbAN9cW8feKBkClXvBlH3klYnNE/present" target="_blank"> BLOC 1 - Kayak (Google Slides) </a> ou 
+- La présentation : <a href="https://docs.google.com/presentation/d/1fqMdhYf6xd8dzGDGzKwX9iUKGLEQZsF679XAwPFIZYk/present" target="_blank"> BLOC 1 - Kayak (Google Slides) </a> ou 
 [BLOC 1 - Kayak (PowerPoint)](./presentation/BLOC%201%20-%20Presentation%20-%20Kayak.pptx)
 ou 
 [BLOC 1 - Kayak (Pdf)](./presentation/BLOC%201%20-%20Presentation%20-%20Kayak.pdf)
 - Le notebook : [BLOC 1 - Kayak (Jupyter)](./BLOC%201%20-%20Kayak.ipynb) ou [BLOC 1 - Kayak (Pdf)](./documentation/BLOC%201%20-%20Kayak.pdf)
+
+> 💡 **REMARQUES IMPORTANTES :**  
+> 
+> Le powerpoint de présentation a été réalisé pour une période de recherche des meilleures destinations du **30/10/2026 au 06/11/2026**  
+> Comme le pipeline est rejouable et s'appuie sur des prévisions météo mises à jour régulièrement, les résultats du notebook peuvent différer de ceux de la présentation.
