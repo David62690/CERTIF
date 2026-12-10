@@ -345,7 +345,7 @@ Librairies principales : `requests`, `boto3`, `sqlalchemy`, `psycopg2-binary`,  
 **Présentation**
 <br> (Ctrl+clic pour ouvrir dans un nouvel onglet)
 
-- La présentation : <a href="https://docs.google.com/presentation/d/1fqMdhYf6xd8dzGDGzKwX9iUKGLEQZsF679XAwPFIZYk/present" target="_blank"> BLOC 1 - Kayak (Google Slides) </a> ou 
+- La présentation : <a href="https://docs.google.com/presentation/d/1jvK18ThwP4MC-HddolGNfY_j84PQ4HB5M4rIiQXaJB8/present" target="_blank"> BLOC 1 - Kayak (Google Slides) </a> ou 
 [BLOC 1 - Kayak (PowerPoint)](./presentation/BLOC%201%20-%20Presentation%20-%20Kayak.pptx)
 ou 
 [BLOC 1 - Kayak (Pdf)](./presentation/BLOC%201%20-%20Presentation%20-%20Kayak.pdf)
