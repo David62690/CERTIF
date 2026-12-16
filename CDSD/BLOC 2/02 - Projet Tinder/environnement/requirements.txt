@@ -5,3 +5,7 @@ numpy
 # Visualisation
 matplotlib
 seaborn
+
+# Stats
+scipy
+statsmodels

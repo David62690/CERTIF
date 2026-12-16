@@ -20,11 +20,11 @@
 4. [Déroulement du script](#déroulement-du-script)
 5. [Stockage](#stockage)
 6. [Résultats obtenus](#résultats-obtenus)
-6. [Structure du dépôt](#structure-du-dépôt)
-7. [Installation et exécution](#installation-et-exécution)
-8. [Conformité au RGPD](#conformité-au-rgpd)
-9. [Stack technique](#stack-technique)
-10. [Certification / Présentation](#certification---présentation-du-projet)
+7. [Structure du dépôt](#structure-du-dépôt)
+8. [Installation et exécution](#installation-et-exécution)
+9. [Conformité au RGPD](#conformité-au-rgpd)
+10. [Stack technique](#stack-technique)
+11. [Certification / Présentation](#certification---présentation-du-projet)
 
 ---
 
@@ -102,27 +102,33 @@ Tout le pipeline est exécuté depuis le notebook `BLOC 2 - Tinder.ipynb`, dans 
 | Question | Réponse | 
 |---|---|
 | **Q1** Attributs les moins désirables | **L'ambition**, chez un partenaire masculin comme féminin. Suivi des **intérêts communs**.|
-| **Q2** Attractivité : perçue vs réelle | Elle est **sous-estimée** par les gens eux-mêmes : critère n°1 du oui, bien au-delà de ce qu'ils déclarent. |
-| **Q3** Intérêts communs vs origine | Les **intérêts communs ressentis** pèsent **fortement**. L'origine commune n'a pas d'effet moyen, mais compte nettement pour ceux qui disent y tenir. |
-| **Q4** Estimer sa propre valeur | **Non** : surestimation sur tous les attributs, corrélation faible avec la note réelle (≤ 0,2). |
-| **Q5** Premier ou dernier | Le **premier** rendez-vous est légèrement favorisé. |
-
-### Recommandations pour Tinder
+| **Q2** Attractivité : perçue vs réelle | L'attractivité est le **critère n°1 de la décision, pour les hommes comme pour les femmes** (≈ 25 % du poids réel). Les **femmes la sous-déclarent** (3ᵉ rang déclaré). Globalement elle pèse à peu près autant que ce qu'on déclare (25,5 % vs 22,5 %). |
+| **Q3** Intérêts communs vs origine | Les **intérêts communs ressentis** pèsent fortement sur le « oui ». L'origine commune n'a pas d'effet moyen notable mais compte nettement pour les ceux qui disent y tenir. |
+| **Q4** Estimer sa propre valeur | **Non** : surestimation significative sur les 5 attributs, corrélation avec la note reçue faible (≤ 0,3 au mieux). |
+| **Q5** Premier ou dernier | Le **début de soirée** est légèrement favorisé. |
 
 **1. Miser sur la première impression**  
-L'attractivité est l'attribut ayant le plus d'impact sur la décision, aider les utilisateurs a sélectionner leur meilleure photo.
+L'attractivité est l'attribut ayant le plus d'impact sur la décision, pour les deux genres : aider les utilisateurs à sélectionner leur meilleure photo.
 
 **2. Renforcer l'algorithme de matching avec les passions**  
-Les intérêts communs ont un impact 3x plus fort que l'origine raciale. L'ajout systématique de « Tags » de centres d'intérêt et leur pondération dans l'algorithme permettrait d'améliorer significativement le taux de match.
+Les intérêts communs *ressentis* pèsent fortement sur le « oui », bien plus que l'origine commune. L'ajout de « Tags » de centres d'intérêt et leur pondération dans l'algorithme pourraient aider à faire ressentir cette proximité avant le match. 
 
-**3. Miser sur la première impression**  
-Le premier profil montré d'une session bénéficie d'un effet de primauté.
+**3. Soigner le premier profil montré**  
+Le début de session bénéficie d'un léger effet de primauté.
 
 **4. Limiter le volume de profils par session**  
-La fatigue décisionnelle se traduit par un déclin léger mais régulier du taux d'acceptation au fil de la soirée. Introduire une limite quotidienne de rencontres ou des pauses suggérées pourrait préserver la qualité des décisions et limiter ce phénomène d'évaluation dégradée.
+Le déclin léger mais régulier du taux d'acceptation au fil de la soirée est compatible avec une fatigue décisionnelle. Introduire une limite quotidienne de rencontres ou des pauses suggérées pourrait préserver la qualité des décisions.
 
 **5. Travailler la perception de soi des utilisateurs**  
-Le biais d'auto-complaisance (surestimation systématique) crée des attentes irréalistes et génère des frustrations. Des fonctionnalités de feedback anonymisé ou de calibration du profil pourraient aider les utilisateurs à mieux se positionner sur le marché.
+Le biais d'auto-complaisance (surestimation systématique, significative sur les 5 attributs) crée des attentes irréalistes et génère des frustrations. Des fonctionnalités de feedback anonymisé ou de calibration du profil pourraient aider les utilisateurs à mieux se positionner sur le marché.
+
+### Limites et suites
+
+- **Données anciennes et spécifiques** : 2002-2004, étudiants de Columbia, rencontres en face à face de 4 minutes ; la transposition à une application mobile est une hypothèse.
+- **Associations, pas causalité** : les analyses montrent des associations ; les notes (attractivité, intérêts…) sont données *après* le rendez-vous et peuvent se contaminer entre elles (effet de halo).
+- **Effets de taille variable** : l'attractivité et le genre pèsent lourd ; l'ordre de passage et l'origine commune (en moyenne) ne jouent que faiblement.
+- **Prochaine étape** : valider les recommandations par des **tests A/B** sur la plateforme.
+
 
 <a id="structure-du-dépôt"></a>
 ## Structure du dépôt [↑](#sommaire)
@@ -177,7 +183,7 @@ Dans le notebook, la première cellule met à jour `pip` puis exécute `environn
 
 1. Ouvrir `BLOC 2 - Tinder.ipynb` dans Jupyter ou VS Code.
 2. Exécuter les cellules dans l'ordre, de haut en bas.
-3. Les sections du notebook suivent le déroulement décrit plus haut : nettoyage, normalisation, statistiques générales, analyse du match, réponses aux questions, analyse approfondie et conclusion.
+3. Les sections du notebook suivent le déroulement décrit plus haut.
 
 <a id="conformité-au-rgpd"></a>
 ## Conformité au RGPD [↑](#sommaire)
@@ -210,7 +216,7 @@ Librairies principales : `matplotlib.pyplot`
 **Présentation**
 <br> (Ctrl+clic pour ouvrir dans un nouvel onglet)
 
-- La présentation : <a href="https://docs.google.com/presentation/d/1Vq1KyoKZnWYC_7Sn420Leqvg8NfwCUYpqFR2FjrA3YU/present" target="_blank"> BLOC 2 - Tinder (Google Slides) </a> ou 
+- La présentation : <a href="https://docs.google.com/presentation/d/1wgZEZ113DoDw0QxB4ha0mwDtcqZbLwCQieCjfO5MKn8/present" target="_blank"> BLOC 2 - Tinder (Google Slides) </a> ou 
 [BLOC 2 - Tinder (PowerPoint)](./presentation/BLOC%202%20-%20Presentation%20-%20Tinder.pptx)
 ou 
 [BLOC 2 - Tinder (Pdf)](./presentation/BLOC%202%20-%20Presentation%20-%20Tinder.pdf)
