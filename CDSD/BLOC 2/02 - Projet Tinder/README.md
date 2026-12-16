@@ -216,7 +216,7 @@ Librairies principales : `matplotlib.pyplot`
 **Présentation**
 <br> (Ctrl+clic pour ouvrir dans un nouvel onglet)
 
-- La présentation : <a href="https://docs.google.com/presentation/d/1wgZEZ113DoDw0QxB4ha0mwDtcqZbLwCQieCjfO5MKn8/present" target="_blank"> BLOC 2 - Tinder (Google Slides) </a> ou 
+- La présentation : <a href="https://docs.google.com/presentation/d/1xxuP_wHdqtGPIxdiHgO11qpRLdqJf6Eu4DZ2mLPDQkg/present" target="_blank"> BLOC 2 - Tinder (Google Slides) </a> ou 
 [BLOC 2 - Tinder (PowerPoint)](./presentation/BLOC%202%20-%20Presentation%20-%20Tinder.pptx)
 ou 
 [BLOC 2 - Tinder (Pdf)](./presentation/BLOC%202%20-%20Presentation%20-%20Tinder.pdf)
