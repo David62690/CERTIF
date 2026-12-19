@@ -146,7 +146,7 @@ CERTIF/CDSD/BLOC 3/05 - Projet CRC/
 git clone --filter=blob:none --no-checkout https://github.com/David62690/CERTIF.git
 cd CERTIF
 git sparse-checkout init --cone
-git sparse-checkout set "CDSD/BLOC 3"
+git sparse-checkout set "CDSD/BLOC 3/05 - Projet CRC"
 git checkout main
 cd "CDSD/BLOC 3/05 - Projet CRC"
 pip install -r environnement/requirements.txt
