@@ -161,7 +161,7 @@ CERTIF/CDSD/BLOC 03/04 - Projet Walmart/
 git clone --filter=blob:none --no-checkout https://github.com/David62690/CERTIF.git
 cd CERTIF
 git sparse-checkout init --cone
-git sparse-checkout set "CDSD/BLOC 3"
+git sparse-checkout set "CDSD/BLOC 3/04 - Projet Walmart"
 git checkout main
 cd "CDSD/BLOC 3/04 - Projet Walmart"
 pip install -r environnement/requirements.txt

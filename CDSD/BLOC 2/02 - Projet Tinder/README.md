@@ -169,7 +169,7 @@ CERTIF/CDSD/BLOC 2/02 - Projet Tinder/
 git clone --filter=blob:none --no-checkout https://github.com/David62690/CERTIF.git
 cd CERTIF
 git sparse-checkout init --cone
-git sparse-checkout set "CDSD/BLOC 2"
+git sparse-checkout set "CDSD/BLOC 2/02 - Projet Tinder"
 git checkout main
 cd "CDSD/BLOC 2/02 - Projet Tinder"
 pip install -r environnement/requirements.txt

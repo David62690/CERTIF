@@ -172,7 +172,7 @@ CERTIF/CDSD/BLOC 2/03 - Projet Steam/
 git clone --filter=blob:none --no-checkout https://github.com/David62690/CERTIF.git
 cd CERTIF
 git sparse-checkout init --cone
-git sparse-checkout set "CDSD/BLOC 2"
+git sparse-checkout set "CDSD/BLOC 2/03 - Projet Steam"
 git checkout main
 cd "CDSD/BLOC 2/03 - Projet Steam"
 python -m venv .venv
