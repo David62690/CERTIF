@@ -54,7 +54,7 @@ flowchart TD
 
 | Source | Usage | Accès | Limite | Volume | Nb variables |
 |---|---|---|---|---|---|
-| Jedha | Liste SMS | [spam.csv](https://full-stack-bigdata-datasets.s3.eu-west-3.amazonaws.com/Deep+Learning/project/spam.csv) | Anglais, jeu ancien | 5 572 | 5 |
+| Jedha | Liste SMS | [spam.csv](https://full-stack-bigdata-datasets.s3.eu-west-3.amazonaws.com/Deep+Learning/project/spam.csv) | | 5 572 | 5 |
 
 <a id="déroulement-du-script"></a>
 ## Déroulement du script [↑](#sommaire)
@@ -88,9 +88,9 @@ Tout le pipeline est exécuté depuis le notebook `BLOC 4 - AT&T.ipynb`, dans l'
 
 <a id="résultats-obtenus"></a>
 ## Résultats obtenus [↑](#sommaire)
-Une baseline TF-IDF + régression logistique égale ou dépasse des réseaux bien plus lourds (F1 test de 0.9688 contre 0.8584 à 0.9231), car le spam se reconnaît surtout à ses mots et à ses chiffres, pas à leur ordre. DistilBERT gelé a la meilleure AUC (0.9979) et le meilleur rappel (0.9796), mais son F1 au seuil de 0.5 (0.9231) reste inférieur à celui de TF-IDF, faute d'un seuil adapté (14 SMS légitimes bloqués).
+Une baseline TF-IDF + régression logistique égale ou dépasse des réseaux bien plus lourds (F1 test de 0.9688 contre 0.8972 à 0.9347), car le spam se reconnaît surtout à ses mots et à ses chiffres, pas à leur ordre. DistilBERT gelé a la meilleure AUC (0.9978) et le meilleur rappel (0.9796), mais son F1 au seuil de 0.5 (0.8972) reste inférieur à celui de TF-IDF, faute d'un seuil adapté (20 SMS légitimes bloqués).
 
-Limites : un seul découpage officiel, seulement 98 spams en test (IC95 de TF-IDF chevauchant ceux de DistilBERT et du modèle 1, seul le BiLSTM est nettement distancé), F1 de test favorable par rapport à la validation (0,9368) et à la validation croisée (0,937), 38 SMS de test (4,9 %) quasi identiques à un SMS d'entraînement, jeu de données ancien en anglais. Un essai d'augmentation de données simple n'a pas amélioré la baseline.
+Limites : un seul découpage, seulement 98 spams en test (IC95 de TF-IDF chevauchant ceux de BiLSTM et du modèle 1, seul le DistilBERT est nettement distancé), jeu de données ancien en anglais.
 
 Perspectives : choisir le seuil sur la validation, fine-tuner les dernières couches de DistilBERT, validation croisée.
 
@@ -165,7 +165,7 @@ Dans le notebook, la première cellule met à jour `pip` puis exécute `environn
 ![HuggingFace](https://img.shields.io/badge/Hugging%20Face-%23FFD21E.svg?style=for-the-badge&logo=huggingface&logoColor=black)
 
 
-Librairies principales : `pandas`, `numpy`, `scikit-learn` (`TfidfVectorizer`, `LogisticRegression`), `keras` / `tensorflow`, `torch` (`TensorDataset`), `transformers` (`AutoTokenizer`, `AutoModel`)
+Librairies principales : `keras`, `Transformers`, `TfidfVectorizer`, `TensorDataset`, `AutoTokenizer`
 
 <a id="certification-présentation-du-projet"></a>
 ## Certification - Présentation du projet [↑](#sommaire)
