@@ -95,7 +95,7 @@ Voici un aperçu des résultats obtenus sous databricks :
 | Quelles sont les langues les plus représentées ? | Anglais | 55 116 jeux |
 |   | Allemand | 14 019 jeux |
 |   | Français | 13 426 jeux |
-| Existe-t-il beaucoup de jeux interdits aux moins de 16 ou 18 ans ? | 299 | 5.4 %|
+| Existe-t-il beaucoup de jeux interdits aux moins de 16 ou 18 ans ? | 299 | 0.54 %|
 
 ### Genres
 | Question | Résultat | |
