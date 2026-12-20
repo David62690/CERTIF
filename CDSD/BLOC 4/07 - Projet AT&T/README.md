@@ -133,7 +133,7 @@ CERTIF/CDSD/BLOC 4/07 - Projet AT&T/
 git clone --filter=blob:none --no-checkout https://github.com/David62690/CERTIF.git
 cd CERTIF
 git sparse-checkout init --cone
-git sparse-checkout set "CDSD/BLOC 4"
+git sparse-checkout set "CDSD/BLOC 4/07 - Projet AT&T"
 git checkout main
 cd "CDSD/BLOC 4/07 - Projet AT&T"
 python -m venv .venv
@@ -178,7 +178,7 @@ Librairies principales : `keras`, `Transformers`, `TfidfVectorizer`, `TensorData
 **Présentation**
 <br> (Ctrl+clic pour ouvrir dans un nouvel onglet)
 
-- La présentation : <a href="https://docs.google.com/presentation/d/1cB0i8IGgZAwpRlYB6-V-afUA5oB7uX7y-fM0_5ruzdA/present" target="_blank"> BLOC 4 - AT&T (Google Slides) </a> ou 
+- La présentation : <a href="https://docs.google.com/presentation/d/11CK6LQMwXQSg4ca5mu8-sW5bAUf9s1QaIwjNrvUksS4/present" target="_blank"> BLOC 4 - AT&T (Google Slides) </a> ou 
 [BLOC 4 - AT&T (PowerPoint)](./presentation/BLOC%204%20-%20Presentation%20-%20AT&T.pptx)
 ou 
 [BLOC 4 - AT&T (Pdf)](./presentation/BLOC%204%20-%20Presentation%20-%20AT&T.pdf)
