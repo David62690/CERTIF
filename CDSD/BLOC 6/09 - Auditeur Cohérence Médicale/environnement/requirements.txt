@@ -1,0 +1,37 @@
+# Donnees
+pandas
+numpy
+
+# Visualisation
+matplotlib
+#plotly
+seaborn
+
+# Images
+pillow
+
+# Excel
+#openpyxl
+
+# Appli Web
+#streamlit
+#gradio
+#spaces
+
+# Apprentissage
+scikit-learn
+torch
+torchvision
+torchinfo
+peft
+#joblib
+
+# Modeles pre-entraines et multimodal
+open_clip_torch
+transformers
+
+# Cycle de vie
+#mlflow
+
+# Requêtes
+#requests

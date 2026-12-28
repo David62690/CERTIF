@@ -50,17 +50,42 @@ flowchart TD
 <a id="sources-de-données"></a>
 ## Sources de données [↑](#sommaire)
 
+Nous avons à notre disposition 3 types de sources :  
+- Les images de radiographies thoraciques au format jpg
+- Les rapports des radiologues au format xls dans un seul fichier
+- Les étiquettes de pathologie au format json
+
 En raison de leur volume (plus de 10 Go), les sources publiques ne sont pas stockées dans ce dépôt ; téléchargement requis avant exécution :
 
-- **Images (CheXpert Small)** : https://www.kaggle.com/datasets/mimsadiislam/chexpert
-- **Rapports (CheXpert Plus)** : https://stanfordaimi.azurewebsites.net/datasets/5158c524-d3ab-4e02-96e9-6ee9efc110a1
-- **Étiquettes de pathologies (CheXbert)** : fichiers JSON fournis avec CheXpert (on utilise `impression_fixed.json`, le plus fiable).
+- **Images** :  
+    Celles-ci se trouvent dans l'archive `CheXpert-v1.0-small.zip` -> https://www.kaggle.com/datasets/mimsadiislam/chexpert?select=CheXpert-v1.0-small  
+- **Rapports** :  
+    Ceux-ci sont regroupés au sein d'un seul fichier CSV `df_chexpert_plus_240401.csv`-> https://stanfordaimi.azurewebsites.net/datasets/5158c524-d3ab-4e02-96e9-6ee9efc110a1
+- **Étiquettes de pathologies** :  
+    Elles sont contenues dans l'archive `chexbert_labels.zip` -> https://stanfordaimi.azurewebsites.net/datasets/5158c524-d3ab-4e02-96e9-6ee9efc110a1
+    
+Les fichiers .zip sont à décompresser dans le répertoire sources et le fichier des rapports également.
+Dans les fichiers JSON fournis nous utiliserons uniquement `impression_fixed.json`.
 
-| Source | Usage | Accès | Limite | Volume | Nb variables |
-|---|---|---|---|---|---|
-| Images (CheXpert Small) | x | [nom.ext](https://www.kaggle.com/datasets/mimsadiislam/chexpert) | x | x | x |
-| Rapports (CheXpert Plus) | x | [nom.ext](https://stanfordaimi.azurewebsites.net/datasets/5158c524-d3ab-4e02-96e9-6ee9efc110a1) | x | x | x |
-| Étiquettes de pathologies (CheXbert) | x | [nom.ext](https://lien) | x | x | x |
+Ainsi dans le répertoire sources nous obtiendrons cette hiérarchie :  
+
+```text
+. (Racine du notebook)
+└── sources/
+    ├── df_chexpert_plus_240401.csv    # Fichier principal contenant les rapports textuels
+    ├── chexbert_labels/
+    │   └── impression_fixed.json      # Labels générés/structurés pour CheXbert
+    └── CheXpert-v1.0-small/           # Répertoire principal des imageries médicales
+        ├── train/                     # Images de radiographies pour l'entraînement
+        └── valid/                     # Images de radiographies pour la validation
+```
+Pour info dans les répertoires train et valid nous avons pour chaque patient un dossier avec ses radiographies regroupées par examen.
+
+| Source | Usage | Accès | Volume | 
+|---|---|---|---|
+| Kaggle - Images (CheXpert Small) | Radios thoraciques au format jpg | [CheXpert-v1.0-small.zip](https://www.kaggle.com/datasets/mimsadiislam/chexpert) | 10.7 Go |
+| Stanford - Rapports (CheXpert Plus) | Rapport des radiologuesau format xls | [df_chexpert_plus_240401.xls](https://stanfordaimi.azurewebsites.net/datasets/5158c524-d3ab-4e02-96e9-6ee9efc110a1) | 380 Mo |
+| Stanford - Étiquettes de pathologies (CheXbert) | Fichier de labellisation au format json | [impression_fixed.json](https://lien) |  |
 
 <a id="RGPD"></a>
 ## RGPD [↑](#sommaire)
