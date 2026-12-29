@@ -14,7 +14,7 @@
     *   Bloc 5 - Industrialisation d'un algorithme d'apprentissage automatique et automatisation des processus de décision
         *   [Projet Getaround](https://github.com/David62690/CERTIF/tree/main/CDSD/BLOC%205/08%20-%20Projet%20Getaround/) 
     *   Bloc 6 - Direction de projets de gestion de données
-        *   [Projet Auditeur Contrôle Médical](https://github.com/David62690/CERTIF/tree/main/CDSD/BLOC%206/09%20-%20Projet%20Auditeur%20Contrôle%20Médical) 
+        *   [Projet Auditeur Cohérence Médical](https://github.com/David62690/CERTIF/tree/main/CDSD/BLOC%206/09%20-%20Projet%20Auditeur%Cohérence%20Médical) 
 
 
 * AIA
@@ -25,6 +25,6 @@
     *   Bloc 3 - Concevoir et mettre en œuvre des pipelines de données (pour l’IA)
         *   [Projet Fraud Detection](https://github.com/David62690/CERTIF/tree/main/AIA/BLOC%203/12%20-%20Projet%20Fraud%20Detection) 
     *   Bloc 4 - Concevoir et piloter l’industrialisation et le déploiement de solutions d’IA
-        *   [Projet Auditeur Contrôle Médical](https://github.com/David62690/CERTIF/tree/main/AIA/BLOC%204/13%20-%20Projet%20Auditeur%20Contrôle%20Médical) 
+        *   [Projet Auditeur Cohérence Médical](https://github.com/David62690/CERTIF/tree/main/AIA/BLOC%204/13%20-%20Projet%20Auditeur%Cohérence%20Médical) 
 
 
