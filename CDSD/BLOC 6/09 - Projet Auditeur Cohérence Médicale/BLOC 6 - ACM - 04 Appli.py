@@ -1,8 +1,16 @@
+###########################################
+#                                         #
+# Bloc 6 - Auditeur de Cohérence Médicale #
+#                                         #
+# Partie 4 - Appli Streamlit              #
+#                                         #
+###########################################
+
+
 import pandas as pd
 import torch
 import streamlit as st
 from pathlib import Path
-import math
 from PIL import Image
 from health_multimodal.image.inference_engine import ImageInferenceEngine
 from health_multimodal.image.model.pretrained import get_biovil_t_image_encoder
@@ -12,8 +20,8 @@ import os
 import io
 
 # 1. Configuration de la page
-st.set_page_config(page_title="MIROIR", layout="wide")
-st.markdown("### 🩺 MIROIR : Modèle d'Intelligence pour le Rapprochement d'Observations, d'Images et de Rapports")
+st.set_page_config(page_title="Auditeur Cohérence Médicale", layout="wide")
+st.markdown("### 🩺 Auditeur Cohérence Médicale ###")
 
 # Configuration du chemin MLflow
 BASE_DIR = Path(__file__).resolve().parent
@@ -25,8 +33,8 @@ if IS_HUGGINGFACE:
     CSV_NAME = "chexpert_matches_sample_demo.csv"
     IMAGE_PREFIX = "" 
 else:
-    CSV_NAME = "chexpert_matches_sample.csv"
-    IMAGE_PREFIX = "CheXpert/CheXpert-v1.0-small/"
+    CSV_NAME = "output/chexpert_plus_dataset_sample.csv"
+    IMAGE_PREFIX = "sources/CheXpert-v1.0-small/"
 
 
 class SafeMLflowUnpickler(torch.serialization.pickle.Unpickler):
@@ -62,11 +70,9 @@ def load_models():
         st.error(f"Impossible d'initialiser l'architecture : {e}")
         new_text_model = None
 
-
     if new_text_model is not None and os.path.exists(LOCAL_WEIGHTS_PATH):
         try:
             state_dict = torch.load(LOCAL_WEIGHTS_PATH, map_location=device, weights_only=False)
-            
             if isinstance(state_dict, dict):
                 # Extraction si c'est encapsulé
                 if "state_dict" in state_dict:
@@ -85,10 +91,8 @@ def load_models():
         except Exception as e:
             st.error(f"Erreur d'application des poids : {e}")            
 
-
     if new_text_model is not None and hasattr(new_text_model, "eval"):
         new_text_model.eval()
-            
     return image_inference_engine, tokenizer, new_text_model, device
 
 
@@ -121,7 +125,7 @@ def compute_similarity(image_path, text_content):
     local_device = "cuda" if torch.cuda.is_available() else "cpu"
     
     if new_text_model is None:
-        st.error("Le modèle de cross-attention n'est pas chargé.")
+        st.error("Le modèle textuel n'est pas chargé.")
         return 0.0
     
     try:
@@ -142,7 +146,7 @@ def compute_similarity(image_path, text_content):
         # Tokenisation du rapport textuel
         inputs = tokenizer(text_content, return_tensors="pt", padding="max_length", truncation=True, max_length=512).to(local_device)
         
-        # Inférence via ton modèle personnalisé
+        # Inférence via modèle personnalisé
         with torch.no_grad():
             if hasattr(new_text_model, "get_projected_text_embeddings"):
                 text_embedding = new_text_model.get_projected_text_embeddings(
@@ -159,8 +163,8 @@ def compute_similarity(image_path, text_content):
 
         # Calcul du score
         similarity = torch.mm(image_embedding, text_embedding.t()).item()
-        similarity_prob = 1 / (1 + math.exp(-similarity * 4))
-        return similarity_prob
+        #similarity_prob = 1 / (1 + math.exp(-similarity * 4))
+        return similarity
 
     except Exception as e:
         st.error(f"Erreur lors de l'exécution du modèle : {e}")
@@ -178,7 +182,7 @@ col_action1, col_action2 = st.columns([1, 1])
 
 with col_action1:
     st.markdown("##### 🎲 Option 1 : Génération aléatoire")
-    if st.button("✅ Générer une paire CORRECTE (Match)", use_container_width=True):
+    if st.button("✅ Générer une paire", use_container_width=True):
         if df_matches is not None:
             st.session_state.current_pair = df_matches.sample(1).iloc[0]
             st.session_state.last_loaded_patient = "random"
@@ -301,7 +305,7 @@ if st.session_state.current_pair is not None:
                 img_display.convert("RGB").save(image_to_process)
 
     with col2:
-        st.markdown("#### 📝 Compte Rendu (Analyse Cross-Attention) :")
+        st.markdown("#### 📝 Compte Rendu (Analyse par similarité) :")
         default_text = pair["section_impression"] if pd.notna(pair["section_impression"]) else pair.get("report", "")
         
         edited_text = st.text_area(
@@ -317,7 +321,7 @@ if st.session_state.current_pair is not None:
             
             st.markdown("#### 📊 Résultat de l'analyse :")
             
-            SEUIL = 0.50
+            SEUIL = 0.294
             is_match = score >= SEUIL
 
             if is_match:

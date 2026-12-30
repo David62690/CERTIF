@@ -20,11 +20,10 @@
 4. [RGPD](#rgpd)
 5. [Déroulement du script](#déroulement-du-script)
 6. [Stockage](#stockage)
-7. [Résultats obtenus](#résultats-obtenus)
-8. [Structure du dépôt](#structure-du-dépôt)
-9. [Installation et exécution](#installation-et-exécution)
-10. [Stack technique](#stack-technique)
-11. [Certification / Présentation](#certification-présentation-du-projet)
+7. [Structure du dépôt](#structure-du-dépôt)
+8. [Installation et exécution](#installation-et-exécution)
+9. [Stack technique](#stack-technique)
+10. [Certification / Présentation](#certification-présentation-du-projet)
 
 ---
 
@@ -44,7 +43,12 @@ Afin de sécuriser le rapprochement documentaire, le modèle tranche en binaire 
 
 ```mermaid
 flowchart TD
-    A["xxxxxxxx"] --> B["xxxxx"]
+    A["Images"] --> D["BLOC 6 - ACM - 01 Préparation.ipynb"]
+    B["Rapports"] --> D
+    C["Étiquettes de pathologies"] --> D
+    D --> E["BLOC 6 - ACM - 02 Modélisation BiomedCLIP.ipynb"]
+    E --> F["BLOC 6 - ACM - 03 BioViL-T.ipynb"]
+    F --> G["BLOC 6 - ACM - 04 Application.ipynb"]
 ```
 
 <a id="sources-de-données"></a>
@@ -72,12 +76,12 @@ Ainsi dans le répertoire sources nous obtiendrons cette hiérarchie :
 ```text
 . (Racine du notebook)
 └── sources/
-    ├── df_chexpert_plus_240401.csv    # Fichier principal contenant les rapports textuels
+    ├── df_chexpert_plus_240401.csv    Fichier principal contenant les rapports textuels
     ├── chexbert_labels/
-    │   └── impression_fixed.json      # Labels générés/structurés pour CheXbert
-    └── CheXpert-v1.0-small/           # Répertoire principal des imageries médicales
-        ├── train/                     # Images de radiographies pour l'entraînement
-        └── valid/                     # Images de radiographies pour la validation
+    │   └── impression_fixed.json      Labels générés/structurés pour CheXbert
+    └── CheXpert-v1.0-small/           Répertoire principal des imageries médicales
+        ├── train/                     Images de radiographies pour l'entraînement
+        └── valid/                     Images de radiographies pour la validation
 ```
 Pour info dans les répertoires train et valid nous avons pour chaque patient un dossier avec ses radiographies regroupées par examen.
 
@@ -101,25 +105,22 @@ Le pipeline est exécuté dans l'ordre des notebooks suivant :
     - EDA
     - Construction jeu de données
 2. `BLOC 6 - ACM - 02 Modélisation BiomedCLIP.ipynb`
-    - Similarité cosinus
+    - Installation
+    - Modèle score de similarité
     - Régression logistique
-    - Attention croisée + MLP
-    - Ajustement léger par LoRA
+    - Cross Attention + MLP
+    - Fine tuning LORA
 3. `BLOC 6 - ACM - 03 BioViL-T.ipynb`
-    - CXR-BERT + encodeur image dédié
+    - Installation
+    - Modèle score de similarité
+    - Cross Attention + MLP fusion layer
 4. `BLOC 6 - ACM - 04 Application.ipynb` 
 
 <a id="stockage"></a>
 ## Stockage [↑](#sommaire)
 
-**`sources/nom.ext`** Fichier ???
-
-<a id="résultats-obtenus"></a>
-## Résultats obtenus [↑](#sommaire)
-
-
-| | Résultat |
-|---|---|
+**`sources/`** Répertoire source  
+**`output/chexpert_plus_dataset_sample.csv`** Fichier généré par le notebook 1, puisutilisé dans les autres notebooks
 
 
 <a id="structure-du-dépôt"></a>
@@ -128,47 +129,32 @@ Le pipeline est exécuté dans l'ordre des notebooks suivant :
 
 ```
 CERTIF/CDSD/BLOC 6/09 - Auditeur Cohérence Médicale/
-├── .gitignore                                          liste d'exclusion pour git
-├── BLOC 6 - xxxxxx.ipynb                            code Python (pipeline complet)
-├── README.md                                           ce document
-├── xxx/
-│   ├── xxxxx                                   
-│   ├── xxxxx                                   
-│   └── xxxxx                                
+├── .gitignore                                      liste d'exclusion pour git
+├── BLOC 6 - ACM - 01 Préparation.ipynb             notebook préparation des jeux test et entrainement               
+├── BLOC 6 - ACM - 02 Modélisation BiomedCLIP.ipynb notebook d'utilisation des modèles Biomed                             
+├── BLOC 6 - ACM - 03 BioViL-T.ipynb                notebook d'utilisation des modèles Biovil            
+├── BLOC 6 - ACM - 04 Appli.ipynb                   application hébergée sous huggingface
+├── README.md                                       ce document
 ├── documentation                                     
-│   └── BLOC 6 - xxxxxx.pdf                          version pdf du notebook
+│   └── BLOC 6 - ACM - 01 Préparation.pdf           version pdf du notebook
 ├── environnement/
-│   ├── installer.py                                    installation des librairies
-│   └── requirements.txt                                liste des librairies utilisées
+│   ├── installer.py                                installation des librairies
+│   └── requirements.txt                            liste des librairies utilisées
 └── images/
-│   └── logo.png                                  logo 
+│   └── logo.png                                    logo 
+├── output/
+│   └── chexpert_plus_dataset_sample.csv            fichier servant de source pour les modèles                        
 └── presentation/
-│   ├── BLOC 6 - Presentation - ACM Google Slide  raccourci présentation sous Google Slide
-│   ├── BLOC 6 - Presentation - ACM.pdf           pdf présentation
-│   └── BLOC 6 - Presentation - ACM.pptx          powerpoint présentation
+│   ├── BLOC 6 - Presentation - ACM Google Slide    raccourci présentation sous Google Slide
+│   ├── BLOC 6 - Presentation - ACM.pdf             pdf présentation
+│   └── BLOC 6 - Presentation - ACM.pptx            powerpoint présentation
 └── sources/
-    ├── xxx                  fichier xxx
-    └── xxx                  fichier xxx
-
-
-├── 1_exploration/                      (notebooks d'exploration, non officiels)
-├── 2_preparation_donnees/
-│   └── create_dataset_sample.ipynb
-├── 3_modelisation/
-│   ├── models_biomed_clip.ipynb
-│   ├── models_biovil_t.ipynb
-│   └── anciennes_versions/
-├── 4_application/
-│   └── appli_demo_V2.py
-├── 5-Presentation/
-└── CheXpert/                           (donnees brutes, exclues du depot via .gitignore)
-    ├── df_chexpert_plus_240401.csv
+    ├── df_chexpert_plus_240401.csv                 fichier principal contenant les rapports textuels
     ├── chexbert_labels/
-    │   └── impression_fixed.json
-    ├── CheXpert-v1.0-small/            (contient les images)
-    │   ├── train/
-    │   └── valid/
-    └── chexpert_plus_dataset_sample.csv   (genere par create_dataset_sample.ipynb)    
+    │   └── impression_fixed.json                   labels générés/structurés pour CheXbert
+    └── CheXpert-v1.0-small/                        répertoire principal des imageries médicales
+        ├── train/                                  images de radiographies pour l'entraînement
+        └── valid/                                  images de radiographies pour la validation
 ```
 
 
@@ -200,9 +186,10 @@ Dans le notebook, la première cellule met à jour `pip` puis exécute `environn
 
 ### Exécution
 
-1. Ouvrir `BLOC 6 - xxxxxxxxxxxxxxxxxxxxxxxxxxxxx.ipynb` dans Jupyter ou VS Code.
+1. Ouvrir `BLOC 6 - ACM - 01 Préparation.ipynb` dans Jupyter ou VS Code.
 2. Exécuter les cellules dans l'ordre, de haut en bas.
 3. Les sections du notebook suivent le déroulement décrit plus haut.
+4. Faire de même avec les notebooks `BLOC 6 - ACM - 02 Modélisation BiomedCLIP` et `BLOC 6 - ACM - 03 BioViL-T`
 
 <a id="stack-technique"></a>
 ## Stack technique [↑](#sommaire)
@@ -217,7 +204,7 @@ Dans le notebook, la première cellule met à jour `pip` puis exécute `environn
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 ![MLflow](https://img.shields.io/badge/MLflow-0194E2?style=for-the-badge&logo=mlflow&logoColor=white)
 
-Librairies principales : `mlflow`, `spaces`, `joblib` ...
+Librairies principales : `mlflow`, `spaces`, ...
 
 <a id="certification-présentation-du-projet"></a>
 ## Certification - Présentation du projet [↑](#sommaire)
@@ -230,8 +217,12 @@ Librairies principales : `mlflow`, `spaces`, `joblib` ...
 **Présentation**
 <br> (Ctrl+clic pour ouvrir dans un nouvel onglet)
 
-- La présentation : <a href="https://docs.google.com/presentation/d/1qwtonhb68CPHdcsTbZW8E479rIswwTHrvp0nktTfXDc/present" target="_blank"> BLOC 6 - ACM (Google Slides) </a> ou 
+- La présentation : <a href="https://docs.google.com/presentation/d/1oTG1ZlKV7s8vioASD8j4x4R40gG9BLKxDc_dN1x1bi4/present" target="_blank"> BLOC 6 - ACM (Google Slides) </a> ou 
 [BLOC 6 - ACM (PowerPoint)](./presentation/BLOC%206%20-%20Presentation%20-%20ACM.pptx)
 ou 
 [BLOC 6 - ACM (Pdf)](./presentation/BLOC%206%20-%20Presentation%20-%20ACM.pdf)
-- Le notebook : [BLOC 6 - ACM (Jupyter)](./BLOC%206%20-%20ACM.ipynb) ou [BLOC 6 - ACM (Pdf)](./documentation/BLOC%206%20-%20ACM.pdf)
+- Les notebooks :  
+[BLOC 6 - ACM - 01 Préparation (Jupyter)](./BLOC%206%20-%20ACM%20-%2001%20Préparation.ipynb) ou [BLOC 6 - ACM - 01 Préparation (Pdf)](./documentation/BLOC%206%20-%20ACM%20-%2001%20Préparation.pdf)  
+[BLOC 6 - ACM - 02 Modélisation BiomedCLIP (Jupyter)](./BLOC%206%20-%20ACM%20-%2002%20Modélisation%20BiomedCLIP.ipynb) ou [BLOC 6 - ACM - 02 Modélisation BiomedCLIP (Pdf)](./documentation/BLOC%206%20-%20ACM%20-%2002%20Modélisation%20BiomedCLIP.pdf)  
+[BLOC 6 - ACM - 03 BioViL-T (Jupyter)](./BLOC%206%20-%20ACM%20-%2003%20BioViL-T.ipynb) ou [BLOC 6 - ACM - 03 BioViL-T (Pdf)](./documentation/BLOC%206%20-%20ACM%20-%2003%20BioViL-T.pdf)  
+[BLOC 6 - ACM - 04 Appli (Jupyter)](./BLOC%206%20-%20ACM%20-%2004%20Appli.py) ou [BLOC 6 - ACM - 04 Appli (Pdf)](./documentation/BLOC%206%20-%20ACM%20-%2004%20Appli.pdf)
