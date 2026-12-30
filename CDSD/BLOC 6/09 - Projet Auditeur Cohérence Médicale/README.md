@@ -21,9 +21,10 @@
 5. [Déroulement du script](#déroulement-du-script)
 6. [Stockage](#stockage)
 7. [Structure du dépôt](#structure-du-dépôt)
-8. [Installation et exécution](#installation-et-exécution)
-9. [Stack technique](#stack-technique)
-10. [Certification / Présentation](#certification-présentation-du-projet)
+8. [Appli](#appli)
+9. [Installation et exécution](#installation-et-exécution)
+10. [Stack technique](#stack-technique)
+11. [Certification / Présentation](#certification-présentation-du-projet)
 
 ---
 
@@ -157,6 +158,9 @@ CERTIF/CDSD/BLOC 6/09 - Auditeur Cohérence Médicale/
         └── valid/                                  images de radiographies pour la validation
 ```
 
+<a id="appli"></a>
+## Appli [↑](#sommaire)
+<a href="https://huggingface.co/spaces/davidformation/demo-fullstack-v2" target="_blank"> Appli démo (Hugging Face) 
 
 <a id="installation-et-exécution"></a>
 ## Installation et exécution [↑](#sommaire)
